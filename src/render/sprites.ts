@@ -3,7 +3,7 @@ import { palette } from './palette';
 export interface Sprites {
   /** Draws the sprite of a colour centred on a field point; radius 0.5 field units at scale 1. */
   draw(
-    ctx: CanvasRenderingContext2D,
+    ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
     color: number,
     x: number,
     y: number,
@@ -15,20 +15,18 @@ export interface Sprites {
 }
 
 // The glow reaches this many field units beyond the bubble edge.
-const GLOW = 0.3;
+const GLOW = 0.2;
 const HALF = 0.5 + GLOW;
 
 export function createSprites(): Sprites {
   let unit = 1;
-  let images: HTMLCanvasElement[] = [];
+  let images: ImageBitmap[] = [];
 
   const build = (color: string) => {
     const size = Math.max(1, Math.ceil(HALF * 2 * unit));
-    const cv = document.createElement('canvas');
-    cv.width = size;
-    cv.height = size;
+    const cv = new OffscreenCanvas(size, size);
     const g = cv.getContext('2d');
-    if (!g) return cv;
+    if (!g) return cv.transferToImageBitmap();
     const c = size / 2;
     const r = 0.5 * unit;
     g.fillStyle = color;
@@ -52,7 +50,7 @@ export function createSprites(): Sprites {
     g.beginPath();
     g.arc(c, c, r, 0, Math.PI * 2);
     g.fill();
-    return cv;
+    return cv.transferToImageBitmap();
   };
 
   return {
@@ -65,10 +63,9 @@ export function createSprites(): Sprites {
       if (!img) return;
       const s = (HALF * 2 * scale) / img.width;
       const w = img.width * s;
-      ctx.save();
-      ctx.globalAlpha = alpha;
+      if (alpha !== 1) ctx.globalAlpha = alpha;
       ctx.drawImage(img, x - w / 2, y - w / 2, w, w);
-      ctx.restore();
+      if (alpha !== 1) ctx.globalAlpha = 1;
     },
   };
 }
