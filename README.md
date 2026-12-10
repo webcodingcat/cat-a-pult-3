@@ -18,7 +18,8 @@ Controls:
 - Touch: drag to aim, lift your finger to shoot.
 - P or Escape pauses and resumes; H opens help; Enter starts a new round
   after game over. The buttons beside the status do the same.
-- The game also pauses when you leave the tab or the window.
+- The game also pauses when the page is hidden: you switch to another tab
+  or app, or minimise the window.
 
 Rules:
 

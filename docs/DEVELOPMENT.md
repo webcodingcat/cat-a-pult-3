@@ -60,14 +60,25 @@ sequence every time.
   canvas `aria-label` current ("Field: n bubbles, lowest row r"), which the
   end-to-end tests read. `hud.ts` fills the score bar (score, best, row
   timer, next bubble, status) and `overlay.ts` runs the game-over overlay
-  with its "Play again" button; both look up their elements in `index.html`.
+  with its "Play again" button; `createPanel` in the same file runs the start and
+  pause overlays; all look up their elements in `index.html`.
   `views.ts` is a small state machine for the views (start, round, paused,
   help, over): `nextScreen(screen, action)` returns the next view, and
   `statusOf` gives the status text. The game pauses itself when the page is
   hidden. `help.ts` fills the help view from a rules list and `controls`;
   `layout.ts` sizes the field to the window.
-- `src/main.ts` starts the shell; `e2e/` holds the browser tests, with
-  shared helpers in `e2e/helpers.ts`.
+- `src/main.ts` starts the shell; `e2e/` holds the browser tests:
+  `game.spec.ts` (rules and rounds), `controls.spec.ts` (mouse, keyboard,
+  touch) and `screen.spec.ts` (start, pause, help and game-over views).
+  Shared helpers are in `e2e/helpers.ts`; `openRound` opens the game and
+  presses Play, so a test starts in a running round.
+
+Phone gestures are handled in `index.html`: `touch-action: none` and
+`overscroll-behavior: none` stop scrolling, zooming and pull-to-refresh on
+the game; text selection, the long-press callout and the tap highlight are
+switched off. The viewport does not use `user-scalable=no`, because iOS
+ignores it. The edge swipe for "back" belongs to the browser and cannot be
+blocked.
 
 The parts talk through the shell only: core knows nothing of render or input.
 
