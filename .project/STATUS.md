@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 02 Shots now pop groups of three or more, loose bubbles fall, and both earn points; a new row arrives on a shrinking timer, and the round ends at the dashed death line with a game-over view, Play again by click, tap or Enter, and a personal best that survives a reload. A score bar shows score, best, row timer and status, and the next bubble sits beside the cannon.
-- Next: 03 Controls and screen on desktop and phone
+- Last done: 03 The game now opens on a start view and is playable with keyboard only (arrows, Space, P, H, Enter) or touch only; it pauses on request and by itself when the page is hidden, a help view explains controls and rules, and the field fills a phone screen in portrait and stands centred on a desktop.
+- Next: 04 Neon look and cat catapult
 
 ## Open manual checks
 
@@ -19,7 +19,9 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- CTRL-07 (03): On a real phone the page neither scrolls, zooms nor reloads while the player drags to aim
+- UI-05 (03): The game is playable and smooth on a real iPhone and Android phone and pauses when the player switches app or tab
+- DOC-02 (03): The help view describes every control the game accepts and every rule that is built
 
 ## Open decisions
 

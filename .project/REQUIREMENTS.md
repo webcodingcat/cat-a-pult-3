@@ -153,15 +153,15 @@ until a milestone takes it in.
 | SCORE-01 | 02 | x |
 | CTRL-06 | 02 | x |
 | UI-01 | 02 | x |
-| CTRL-02 | 03 | |
-| CTRL-03 | 03 | |
-| CTRL-04 | 03 | |
-| CTRL-05 | 03 | |
-| CTRL-07 | 03 | |
-| UI-02 | 03 | |
-| UI-03 | 03 | |
-| UI-04 | 03 | |
-| UI-05 | 03 | |
+| CTRL-02 | 03 | x |
+| CTRL-03 | 03 | x |
+| CTRL-04 | 03 | x |
+| CTRL-05 | 03 | x |
+| CTRL-07 | 03 | x |
+| UI-02 | 03 | x |
+| UI-03 | 03 | x |
+| UI-04 | 03 | x |
+| UI-05 | 03 | x |
 | SCORE-02 | 02 | x |
 | SCORE-03 | 02 | x |
 | LOOK-01 | 04 | |

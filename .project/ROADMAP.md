@@ -10,15 +10,7 @@
 
 - [x] 01 Shooting on the field (GRID-01, GRID-02, GRID-03, CTRL-01, DEPLOY-01, DEPLOY-02)
 - [x] 02 The complete rules and the personal best (GRID-04, GRID-05, GRID-06, GRID-07, GRID-08, GRID-09, GRID-10, SCORE-01, SCORE-02, SCORE-03, CTRL-06, UI-01)
-- [ ] 03 Controls and screen on desktop and phone. Requirements: CTRL-02,
-      CTRL-03, CTRL-04, CTRL-05, CTRL-07, UI-02, UI-03, UI-04, UI-05.
-      Depends on: 02.
-      Success criteria:
-      1. The game is playable with keyboard only and with touch only.
-      2. On a phone the field fills the screen in portrait; on a desktop
-         it stands centred.
-      3. The game pauses on request and by itself in the background.
-      4. A help view explains controls and rules.
+- [x] 03 Controls and screen on desktop and phone (CTRL-02, CTRL-03, CTRL-04, CTRL-05, CTRL-07, UI-02, UI-03, UI-04, UI-05)
 - [ ] 04 Neon look and cat catapult. Requirements: LOOK-01, LOOK-02,
       LOOK-03, LOOK-04. Depends on: 03.
       Success criteria:
