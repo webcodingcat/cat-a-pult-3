@@ -40,7 +40,8 @@ export function createHud(best: number) {
       timer.classList.toggle('danger', seconds <= DANGER_SECONDS);
       const color = state.next.color;
       next.setAttribute('aria-label', COLOR_NAMES[color]);
-      next.style.background = palette.bubbles[color];
+      next.style.backgroundColor = palette.bubbles[color];
+      next.style.color = palette.bubbles[color];
     },
   };
 }

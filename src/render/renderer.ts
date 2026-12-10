@@ -1,6 +1,7 @@
 import type { Bubble, GameEvent, GameState } from '../core';
 import { cellCenter, config } from '../core';
 import { palette } from './palette';
+import { createSprites } from './sprites';
 
 export interface Renderer {
   resize(cssWidth: number, cssHeight: number, dpr: number): void;
@@ -14,12 +15,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   // Field units to device pixels.
   let scale = 1;
 
-  const disc = (x: number, y: number, bubble: Bubble) => {
-    ctx.fillStyle = palette.bubbles[bubble.color];
-    ctx.beginPath();
-    ctx.arc(x, y, 0.5, 0, Math.PI * 2);
-    ctx.fill();
-  };
+  const sprites = createSprites();
+  const disc = (x: number, y: number, bubble: Bubble) =>
+    sprites.draw(ctx, bubble.color, x, y);
 
   return {
     resize(cssWidth, _cssHeight, dpr) {
@@ -28,6 +26,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
         (cssWidth * dpr * config.FIELD_HEIGHT) / config.FIELD_WIDTH,
       );
       scale = canvas.width / config.FIELD_WIDTH;
+      sprites.rebuild(scale);
     },
     notify() {},
     draw(state) {
@@ -42,6 +41,18 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
           disc(p.x, p.y, cell);
         });
       });
+
+      // Field border: thin, faint, glowing.
+      ctx.save();
+      ctx.strokeStyle = 'rgba(160, 160, 200, 0.5)';
+      ctx.lineWidth = 0.05;
+      ctx.strokeRect(
+        0.025,
+        0.025,
+        config.FIELD_WIDTH - 0.05,
+        config.FIELD_HEIGHT - 0.05,
+      );
+      ctx.restore();
 
       // Death line: dashed pink at the top of DEATH_ROW.
       ctx.save();
