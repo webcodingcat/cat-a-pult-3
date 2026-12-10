@@ -12,16 +12,13 @@ describe('palette', () => {
     // The palette in use keeps the minimum distance and contrast.
     const bubbles = palette.bubbles;
     expect(bubbles).toHaveLength(5);
-    for (let i = 0; i < bubbles.length; i++) {
-      for (let j = i + 1; j < bubbles.length; j++) {
-        expect(
-          colorDistance(bubbles[i], bubbles[j]),
-          `${bubbles[i]} vs ${bubbles[j]}`,
-        ).toBeGreaterThanOrEqual(25);
+    for (const [i, a] of bubbles.entries()) {
+      for (const b of bubbles.slice(i + 1)) {
+        expect(colorDistance(a, b), `${a} vs ${b}`).toBeGreaterThanOrEqual(25);
       }
       expect(
-        contrastRatio(bubbles[i], palette.background),
-        `${bubbles[i]} vs background`,
+        contrastRatio(a, palette.background),
+        `${a} vs background`,
       ).toBeGreaterThanOrEqual(3);
     }
 
