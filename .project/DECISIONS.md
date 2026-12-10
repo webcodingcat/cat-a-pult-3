@@ -31,6 +31,110 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 No start screen before phase 03
+
+- Type: decision
+- Phase: phase 02
+- What: The page opens straight into a round with the status "Playing"; the start, help and pause views and their buttons come in phase 03.
+- Why: Those belong to UI-02 and CTRL-04, which phase 03 builds.
+- Cost of change: low
+
+## 2026-12-10 Score bar above the canvas until the full layout
+
+- Type: decision
+- Phase: phase 02
+- What: Score, best, row timer and status sit in a row above the canvas, which fits into the height left below it; the full phone and desktop layout comes in phase 03.
+- Why: UI-03 is phase 03, and UI-01 only needs the values visible.
+- Cost of change: low
+
+## 2026-12-10 Row timer shows whole seconds rounded up
+
+- Type: decision
+- Phase: phase 02
+- What: The row timer shows the remaining time in whole seconds rounded up and turns pink in its last three seconds.
+- Why: It is the simplest reading of the whole seconds in ARCHITECTURE.md; the pink is set in UI-SPEC.md.
+- Cost of change: low
+
+## 2026-12-10 Next bubble is a page element beside the cannon
+
+- Type: decision
+- Phase: phase 02
+- What: The next bubble is a half-size circle laid over the canvas beside the cannon as a page element with `data-testid="next"` and its colour name; the canvas does not draw it.
+- Why: It satisfies both UI-SPEC.md (beside the cat) and the page interface in ARCHITECTURE.md (visible, with a test id).
+- Cost of change: low
+
+## 2026-12-10 Best shown during a round changes only at game over
+
+- Type: decision
+- Phase: phase 02
+- What: The best shown during a round is the stored best and is updated only at game over.
+- Why: SCORE-02 says the best is updated at game over.
+- Cost of change: low
+
+## 2026-12-10 Popped and fallen bubbles vanish until the animations
+
+- Type: decision
+- Phase: phase 02
+- What: Popped and fallen bubbles vanish at once until phase 04 adds their animations; the death line is drawn dashed pink now.
+- Why: The round end has to be visible now, and the animations are LOOK-04.
+- Cost of change: low
+
+## 2026-12-10 Points for groups and fallen bubbles
+
+- Type: decision
+- Phase: phase 02
+- What: A popped group of n bubbles scores 10n + 10(n − 3) points (3 give 30, 5 give 70), and each fallen bubble gives 20.
+- Why: It is the literal reading of "Game parameters" in SPEC.md.
+- Cost of change: low
+
+## 2026-12-10 Round end is checked after a landing is resolved and after each new row
+
+- Type: decision
+- Phase: phase 02
+- What: Whether a bubble has reached the death line is checked after a landing's pops and falls are resolved and after every added row, so a shot into the last row that pops its group does not end the round.
+- Why: Checking before the pops would end rounds the player has just saved.
+- Cost of change: low
+
+## 2026-12-10 New rows use all five colours
+
+- Type: decision
+- Phase: phase 02
+- What: New rows are full and take their colours from all five; only the bubble on the catapult and the next one are limited to colours on the field.
+- Why: GRID-10 governs only the bubbles dealt to the player.
+- Cost of change: low
+
+## 2026-12-10 Player's bubbles are dealt again when their colour leaves the field
+
+- Type: decision
+- Phase: phase 02
+- What: After every landing and every added row, the bubble on the catapult and the next one get a new colour if theirs is no longer on the field, and the player sees the preview change.
+- Why: It is the simplest way to keep GRID-10 true at every moment.
+- Cost of change: low
+
+## 2026-12-10 Play again continues the random sequence
+
+- Type: decision
+- Phase: phase 02
+- What: "Play again" starts the next round with the random sequence of the finished one, so with `?seed=` in the address later rounds are reproducible too.
+- Why: It follows the decision that the URL parameter seed fixes the random numbers of a round.
+- Cost of change: medium
+
+## 2026-12-10 Enter restarts only after game over
+
+- Type: decision
+- Phase: phase 02
+- What: Enter restarts only on the game-over view, and the "Play again" button takes the focus when that view opens.
+- Why: ARCHITECTURE.md sets Enter for the restart, and UI-SPEC.md gives the focus to the first button.
+- Cost of change: low
+
+## 2026-12-10 Shared core test helpers
+
+- Type: decision
+- Phase: phase 02
+- What: The core test helpers that build fields live in one shared file of the core and are imported by all core tests.
+- Why: CLAUDE.md says shared helpers are used, not copied.
+- Cost of change: low
+
 ## 2026-12-10 Canvas aria-label format
 
 - Type: decision
