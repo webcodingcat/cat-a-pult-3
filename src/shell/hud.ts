@@ -24,6 +24,12 @@ export function createHud(best: number) {
   set(status, 'Playing');
 
   return {
+    setStatus(text: string): void {
+      set(status, text);
+    },
+    setBest(value: number): void {
+      set(bestEl, String(value));
+    },
     update(state: GameState): void {
       set(score, String(state.score));
       const seconds = Math.max(0, Math.ceil(state.rowTimer));
