@@ -1,0 +1,59 @@
+import type { Bubble, GameEvent, GameState } from '../core';
+import { cellCenter, config } from '../core';
+import { palette } from './palette';
+
+export interface Renderer {
+  resize(cssWidth: number, cssHeight: number, dpr: number): void;
+  notify(events: GameEvent[]): void;
+  draw(state: GameState, now: number): void;
+}
+
+export function createRenderer(canvas: HTMLCanvasElement): Renderer {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('2D canvas is not available');
+  // Field units to device pixels.
+  let scale = 1;
+
+  const disc = (x: number, y: number, bubble: Bubble) => {
+    ctx.fillStyle = palette.bubbles[bubble.color];
+    ctx.beginPath();
+    ctx.arc(x, y, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  return {
+    resize(cssWidth, _cssHeight, dpr) {
+      canvas.width = Math.round(cssWidth * dpr);
+      canvas.height = Math.round(
+        (cssWidth * dpr * config.FIELD_HEIGHT) / config.FIELD_WIDTH,
+      );
+      scale = canvas.width / config.FIELD_WIDTH;
+    },
+    notify() {},
+    draw(state) {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.fillStyle = palette.background;
+      ctx.fillRect(0, 0, config.FIELD_WIDTH, config.FIELD_HEIGHT);
+
+      state.rows.forEach((row, r) => {
+        row.forEach((cell, c) => {
+          if (!cell) return;
+          const p = cellCenter(state, r, c);
+          disc(p.x, p.y, cell);
+        });
+      });
+
+      if (state.shot) disc(state.shot.x, state.shot.y, state.shot.bubble);
+
+      // Cannon: a barrel along the aim and the current bubble at its base.
+      const { CANNON_X: cx, CANNON_Y: cy } = config;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-state.aim);
+      ctx.fillStyle = '#A0A0C8';
+      ctx.fillRect(0, -0.15, 1.1, 0.3);
+      ctx.restore();
+      if (state.phase === 'ready') disc(cx, cy, state.current);
+    },
+  };
+}
