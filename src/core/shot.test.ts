@@ -1,54 +1,15 @@
 import { describe, expect, test } from 'vitest';
 import {
   applyIntent,
-  type Bubble,
-  type Cell,
-  type Color,
   config,
   type GameEvent,
   type GameState,
   type Shot,
   step,
 } from './index';
+import { fullRow, makeState, row, SHOT_BUBBLE } from './testing';
 
 const DEG = Math.PI / 180;
-const SHOT_BUBBLE: Bubble = { color: 2, kind: 'plain' };
-
-// A round with the chosen fields set by hand; the rest are plain start values.
-function makeState(fields: Partial<GameState>): GameState {
-  return {
-    rows: [],
-    parity: 0,
-    phase: 'ready',
-    aim: Math.PI / 2,
-    current: SHOT_BUBBLE,
-    next: { color: 3, kind: 'plain' },
-    shot: null,
-    score: 0,
-    rowTimer: 20,
-    rowInterval: 20,
-    rowsAdded: 0,
-    rng: 12345,
-    ...fields,
-  };
-}
-
-// A row with bubbles in the given columns (column -> colour).
-function row(cells: Record<number, Color>): Cell[] {
-  return Array.from({ length: config.COLS }, (_, col) => {
-    const color = cells[col];
-    return color === undefined ? null : { color, kind: 'plain' as const };
-  });
-}
-
-// A full row of alternating colours that never match the shot's colour.
-function fullRow(): Cell[] {
-  return row(
-    Object.fromEntries(
-      Array.from({ length: config.COLS }, (_, col) => [col, col % 2 ? 3 : 4]),
-    ),
-  );
-}
 
 function flying(
   fields: Partial<GameState>,
