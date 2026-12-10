@@ -137,34 +137,34 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 |-------------|-------|------|
-| GRID-01 | 01 | |
-| GRID-02 | 01 | |
-| GRID-03 | 01 | |
-| CTRL-01 | 01 | |
-| DEPLOY-01 | 01 | |
-| DEPLOY-02 | 01 | |
-| GRID-04 | 02 | |
-| GRID-05 | 02 | |
-| GRID-06 | 02 | |
-| GRID-07 | 02 | |
-| GRID-08 | 02 | |
-| GRID-09 | 02 | |
-| GRID-10 | 02 | |
-| SCORE-01 | 02 | |
-| CTRL-06 | 02 | |
-| UI-01 | 02 | |
-| CTRL-02 | 03 | |
-| CTRL-03 | 03 | |
-| CTRL-04 | 03 | |
-| CTRL-05 | 03 | |
-| CTRL-07 | 03 | |
-| UI-02 | 03 | |
-| UI-03 | 03 | |
-| UI-04 | 03 | |
-| UI-05 | 03 | |
-| SCORE-02 | 02 | |
-| SCORE-03 | 02 | |
-| LOOK-01 | 04 | |
-| LOOK-02 | 04 | |
-| LOOK-03 | 04 | |
-| LOOK-04 | 04 | |
+| GRID-01 | 01 | x |
+| GRID-02 | 01 | x |
+| GRID-03 | 01 | x |
+| CTRL-01 | 01 | x |
+| DEPLOY-01 | 01 | x |
+| DEPLOY-02 | 01 | x |
+| GRID-04 | 02 | x |
+| GRID-05 | 02 | x |
+| GRID-06 | 02 | x |
+| GRID-07 | 02 | x |
+| GRID-08 | 02 | x |
+| GRID-09 | 02 | x |
+| GRID-10 | 02 | x |
+| SCORE-01 | 02 | x |
+| CTRL-06 | 02 | x |
+| UI-01 | 02 | x |
+| CTRL-02 | 03 | x |
+| CTRL-03 | 03 | x |
+| CTRL-04 | 03 | x |
+| CTRL-05 | 03 | x |
+| CTRL-07 | 03 | x |
+| UI-02 | 03 | x |
+| UI-03 | 03 | x |
+| UI-04 | 03 | x |
+| UI-05 | 03 | x |
+| SCORE-02 | 02 | x |
+| SCORE-03 | 02 | x |
+| LOOK-01 | 04 | x |
+| LOOK-02 | 04 | x |
+| LOOK-03 | 04 | x |
+| LOOK-04 | 04 | x |

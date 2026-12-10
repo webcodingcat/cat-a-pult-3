@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Cat-a-pult</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0b0b1a;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        overscroll-behavior: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        /* biome-ignore lint/suspicious/noDuplicateProperties: fallback for browsers without dvh */
+        height: 100dvh;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        box-sizing: border-box;
+        color: #f2f2ff;
+        font: 16px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      #column {
+        display: flex;
+        flex-direction: column;
+      }
+      #hud {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .hud-item {
+        display: flex;
+        flex-direction: column;
+      }
+      .hud-label {
+        font-size: 13px;
+        color: #a0a0c8;
+      }
+      .icon-button {
+        width: 44px;
+        padding: 0;
+        flex: none;
+      }
+      #row-timer.danger {
+        color: #ff1f8e;
+      }
+      #stage {
+        position: relative;
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+      #next {
+        position: absolute;
+        width: 4.7619%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        pointer-events: none;
+        /* glow in its own colour (color is set by the shell) and a highlight */
+        box-shadow: 0 0 10px 2px currentColor,
+          inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+        background-image: radial-gradient(
+          circle at 35% 30%,
+          rgba(255, 255, 255, 0.55),
+          rgba(255, 255, 255, 0) 55%
+        );
+        /* field units: left (CANNON_X + 2 - 0.25) / 10.5, top (15 - 0.25) / 16 */
+        left: 69.0476%;
+        top: 92.1875%;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: rgba(11, 11, 26, 0.85);
+        text-align: center;
+      }
+      .overlay[hidden] {
+        display: none;
+      }
+      .overlay h1 {
+        margin: 0;
+        font-size: 32px;
+      }
+      .overlay ul {
+        margin: 0;
+        padding: 0 16px;
+        list-style: none;
+        font-size: 14px;
+      }
+      .overlay h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .overlay p {
+        margin: 0;
+      }
+      #new-best {
+        color: #ff1f8e;
+      }
+      button {
+        min-height: 44px;
+        padding: 0 24px;
+        border: 1px solid #00d9ff;
+        border-radius: 22px;
+        background: transparent;
+        color: #f2f2ff;
+        font: inherit;
+        box-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        background: rgba(0, 217, 255, 0.15);
+      }
+      button:focus-visible {
+        outline: 2px solid #00d9ff;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="column">
+        <div id="hud">
+          <div class="hud-item">
+            <span class="hud-label">Score</span
+            ><span id="score" data-testid="score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Best</span
+            ><span id="best" data-testid="best">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Next row</span
+            ><span id="row-timer" data-testid="row-timer">0</span>
+          </div>
+          <span id="status" data-testid="status" role="status" aria-live="polite"
+            >Ready</span
+          >
+          <button
+            id="pause-button"
+            class="icon-button"
+            type="button"
+            aria-label="Pause"
+          >
+            ||
+          </button>
+          <button id="help-button" class="icon-button" type="button" aria-label="Help">
+            ?
+          </button>
+        </div>
+        <div id="stage">
+          <canvas id="field"></canvas>
+          <div id="next" data-testid="next"></div>
+          <div id="start-overlay" class="overlay">
+            <h1>Cat-a-pult</h1>
+            <p>Best <span id="start-best">0</span></p>
+            <button id="play" type="button">Play</button>
+            <button id="start-help" type="button">Help</button>
+          </div>
+          <div id="pause-overlay" class="overlay" hidden>
+            <h1>Paused</h1>
+            <button id="resume" type="button">Resume</button>
+            <button id="pause-help" type="button">Help</button>
+          </div>
+          <div id="help-overlay" class="overlay" hidden>
+            <h1>Help</h1>
+            <ul id="help-rules"></ul>
+            <h2>Controls</h2>
+            <ul id="help-controls"></ul>
+            <button id="help-close" type="button">Close</button>
+          </div>
+          <div id="overlay" class="overlay" hidden>
+            <h1>Game over</h1>
+            <p>Score <span id="over-score">0</span></p>
+            <p>Best <span id="over-best">0</span></p>
+            <p id="new-best" hidden>New best!</p>
+            <button id="play-again" type="button">Play again</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

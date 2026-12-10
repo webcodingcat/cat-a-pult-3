@@ -1,4 +1,4 @@
-STATUS: READY
+STATUS: DONE
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -6,11 +6,11 @@ STATUS: READY
 
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
-- Milestone: -
+- Milestone: 1
 - Phase: -
-- Base branch: -
-- Last done: -
-- Next: -
+- Base branch: wcc/milestone-1
+- Last done: F1 The README now shows the screenshot as a narrow picture about 300 pixels wide that opens the full-size image when clicked.
+- Next: milestone 1 reaches `main` and is published as v0.1.0 at https://webcodingcat.github.io/cat-a-pult-3/; the manual check DOC-03 (F1) is still open
 
 ## Open manual checks
 
@@ -19,7 +19,7 @@ STATUS: READY
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- DOC-03 (F1): the README shows the screenshot about 300 pixels wide, linked to the full image, and reads well for players
 
 ## Open decisions
 

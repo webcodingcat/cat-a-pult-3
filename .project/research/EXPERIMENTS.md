@@ -153,3 +153,41 @@ repository is public; then `gh api -X POST
 repos/webcodingcat/cat-a-pult-3/pages -f build_type=workflow`. The
 workflow pins Node 24 instead of `lts/*`. `cache: 'npm'` needs a committed
 `package-lock.json`.
+
+## E6 The Playwright clock survives a reload and runs 170 s of game time quickly
+
+- Result: confirmed
+- Checked on: 2026-12-10, with @playwright/test 1.65.2, macOS, 10 CPUs
+- By: experiment (phase 02)
+- Status: valid
+
+How it was checked:
+
+```
+Throwaway page with the game loop of src/shell/game.ts (dt = min(gap, 0.25),
+fixed steps of 1/120 s, aria-label updated each frame, 120 bubbles drawn
+on a DPR-sized 2D canvas), served by a small node server; a separate
+Playwright config with the five projects of the project config.
+Reload: openGame-like start (clock.install, goto, wait for label,
+pauseAt(now+1000), runFor(100)), runFor(2000), localStorage.setItem,
+page.reload(), then runFor(100), runFor(3000), read frames and localStorage.
+Long run: runFor(170_000) as one call versus 10 x runFor(17_000).
+```
+
+Observed:
+
+- After `page.reload()` the page runs on the installed clock, still paused
+  at the same time; localStorage keeps its value in all five projects.
+- The paused clock fires no animation frame after a reload: call
+  `page.clock.runFor(100)` after `reload()` before waiting for anything the
+  page draws; never call `install()` again.
+- 170 s of game time with one `runFor`: chromium 5.8 s, firefox 6.5 s,
+  webkit 0.9 s, phone-android 12.8 s, phone-ios 0.8 s (throwaway page);
+  on the real game 2.8 / 3.1 / 0.6 / 6.7 / 0.7 s. It fits a 30 s test
+  limit; each `runFor(n)` gives exactly n of game time.
+- Chunks are not faster or more reliable; use them only to check a
+  condition between them.
+- `pauseAt(now + 1000)` in the opening helper costs about 0.75 s of game
+  time (the 0.25 s cap); measure game time from after the opening.
+- A Playwright config outside the project root writes `test-results/` into
+  the working directory unless `outputDir` is set.

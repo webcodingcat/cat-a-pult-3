@@ -124,4 +124,17 @@ conversation, ask when something is unclear.
 
 ## Build and test commands
 
-<filled in by the setup of /wcc:project>
+- Install: `npm ci`
+- Build (type check and bundle): `npm run build`
+- Type check only: `npm run typecheck`
+- Linter and format check: `npm run lint`; one directory: `npx biome check src/core`;
+  fix formatting: `npm run format`
+- Fast tests (unit, seconds): `npm test`; one directory or file:
+  `npx vitest run src/core`
+- End-to-end tests (real browser engines, builds the game first, about one
+  minute, limit ten minutes, logs each test as it starts and ends):
+  `npm run test:e2e`; filter by test name: append `-- -g "<regexp>"`;
+  one browser: append `-- --project chromium` (others: `firefox`, `webkit`,
+  `phone-android`, `phone-ios`)
+- The README is for players only; setup and commands for developers are in
+  `docs/DEVELOPMENT.md`

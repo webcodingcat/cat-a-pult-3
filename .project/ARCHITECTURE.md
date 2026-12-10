@@ -17,7 +17,9 @@ the personal best in the browser, with a format version.
 
 Source layout: `src/core/`, `src/storage/`, `src/render/`, `src/input/`,
 `src/shell/`, entry `src/main.ts`, page `index.html`. Unit tests sit next
-to the code as `*.test.ts`; end-to-end tests in `e2e/`.
+to the code as `*.test.ts`; checks of the documentation in `test/`;
+end-to-end tests in `e2e/`; the README screenshot spec in `e2e-screenshot/`
+with its own `playwright.screenshot.config.ts`.
 
 ## Coordinates and units
 
@@ -122,9 +124,10 @@ to the code as `*.test.ts`; end-to-end tests in `e2e/`.
     resize(cssWidth: number, cssHeight: number, dpr: number): void;
     notify(events: GameEvent[]): void;      // starts pop and fall animations
     draw(state: GameState, now: number): void; // now: seconds, for animations
+    reset?(): void;                         // drops running animations; the shell calls it on a new round
   }
   function createRenderer(canvas: HTMLCanvasElement): Renderer;
-  const palette: Readonly<{ background: string; bubbles: readonly [string, string, string, string, string] }>;
+  const palette: Readonly<{ background: string; bubbles: readonly [string, string, string, string, string]; danger: string }>; // danger: death line, timer warning
   function colorDistance(a: string, b: string): number;   // OKLab distance * 100
   function contrastRatio(a: string, b: string): number;   // WCAG 2
   ```
@@ -143,7 +146,7 @@ to the code as `*.test.ts`; end-to-end tests in `e2e/`.
   ```ts
   type Command =
     | Intent
-    | { type: 'turn'; dir: -1 | 0 | 1 }   // arrow key held: -1 left, 1 right, 0 released
+    | { type: 'turn'; dir: -1 | 0 | 1 }   // arrow key held: 1 left, -1 right, 0 released
     | { type: 'pause' } | { type: 'restart' } | { type: 'help' };
   function attachInput(
     canvas: HTMLCanvasElement,
