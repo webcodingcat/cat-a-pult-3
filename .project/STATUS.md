@@ -21,7 +21,6 @@ STATUS: MANUAL_CHECK
 
 - CTRL-07 (03): On a real phone the page neither scrolls, zooms nor reloads while the player drags to aim
 - UI-05 (03): The game is playable and smooth on a real iPhone and Android phone and pauses when the player switches app or tab
-- DOC-02 (03): The help view describes every control the game accepts and every rule that is built
 
 ## Open decisions
 
