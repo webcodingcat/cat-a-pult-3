@@ -257,6 +257,15 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Release v0.1.0 ordered with the README check still open
+
+- Type: approval
+- Phase: feedback
+- What: Milestone 1 is merged into main and published as v0.1.0 although the manual check DOC-03 of phase F1 (README screenshot size and readability) has no answer yet; the check stays open and its phase folder is kept.
+- Why: The user said: publish it as soon as F1 is done.
+- Cost of change: low
+
+
 ## 2026-12-10 The cat stays a small face under the cup
 
 - Type: decision

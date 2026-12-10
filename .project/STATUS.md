@@ -1,4 +1,4 @@
-STATUS: MANUAL_CHECK
+STATUS: DONE
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -10,7 +10,7 @@ STATUS: MANUAL_CHECK
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: F1 The README now shows the screenshot as a narrow picture about 300 pixels wide that opens the full-size image when clicked.
-- Next: all phases of milestone 1 are built
+- Next: milestone 1 reaches `main` and is published as v0.1.0 at https://webcodingcat.github.io/cat-a-pult-3/; the manual check DOC-03 (F1) is still open
 
 ## Open manual checks
 
