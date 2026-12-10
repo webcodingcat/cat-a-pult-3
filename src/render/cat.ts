@@ -4,9 +4,9 @@ import { palette } from './palette';
 
 const OUTLINE = '#F2F2FF';
 const GLOW = '#00D9FF';
-// The head follows the aim by this share of its deviation from straight up, at most 30 degrees.
+// The head follows the aim by this share of its deviation from straight up;
+// aim is limited to 10..170 degrees, so the turn stays under 30 degrees.
 const HEAD_SHARE = 0.35;
-const HEAD_MAX = (30 * Math.PI) / 180;
 // Distance from the arm's pivot (the paws) to the cup.
 const ARM = 0.8;
 const AIM_LINE = 3;
@@ -81,10 +81,7 @@ export function drawCat(
   const dy = -Math.sin(state.aim);
   const px = cx - dx * ARM;
   const py = cy - dy * ARM;
-  const turn = Math.max(
-    -HEAD_MAX,
-    Math.min(HEAD_MAX, (state.aim - Math.PI / 2) * -HEAD_SHARE),
-  );
+  const turn = (state.aim - Math.PI / 2) * -HEAD_SHARE;
 
   g.save();
   // Body, head, then the arm held by two paws.
