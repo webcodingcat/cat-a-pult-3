@@ -15,8 +15,10 @@
   "include": [
     "src",
     "e2e",
+    "e2e-screenshot",
     "vite.config.ts",
     "vitest.config.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "playwright.screenshot.config.ts"
   ]
 }
