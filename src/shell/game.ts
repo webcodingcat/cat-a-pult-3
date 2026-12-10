@@ -9,6 +9,7 @@ import {
 import { attachInput, type Command } from '../input';
 import { createRenderer } from '../render';
 import { createBestStore } from '../storage';
+import { createHelp } from './help';
 import { createHud } from './hud';
 import { fieldLabel } from './label';
 import { fitColumn } from './layout';
@@ -75,6 +76,7 @@ export function startGame(canvas: HTMLCanvasElement): void {
   let turn: -1 | 0 | 1 = 0;
   const startPanel = createPanel('start-overlay');
   const pausePanel = createPanel('pause-overlay');
+  const helpPanel = createHelp(() => go('close'));
   const overPanel = createGameOverOverlay(() => go('restart'));
   let shown: View | null = null;
 
@@ -91,7 +93,9 @@ export function startGame(canvas: HTMLCanvasElement): void {
     startPanel.hide();
     pausePanel.hide();
     overPanel.hide();
-    if (screen.view === 'start') startPanel.show();
+    helpPanel.hide();
+    if (screen.view === 'help') helpPanel.show();
+    else if (screen.view === 'start') startPanel.show();
     else if (screen.view === 'paused') pausePanel.show();
     else if (screen.view === 'over') {
       overPanel.show(state.score, best, newBest);
@@ -117,6 +121,7 @@ export function startGame(canvas: HTMLCanvasElement): void {
 
   const emit = (command: Command) => {
     if (command.type === 'pause') return go('pause');
+    if (command.type === 'help') return go('help');
     if (command.type === 'restart') return go('restart');
     // A key release must be seen in any view, or the aim keeps turning.
     if (command.type === 'turn') {
@@ -138,6 +143,9 @@ export function startGame(canvas: HTMLCanvasElement): void {
   document
     .getElementById('pause-button')
     ?.addEventListener('click', () => go('pause'));
+  for (const id of ['start-help', 'pause-help', 'help-button']) {
+    document.getElementById(id)?.addEventListener('click', () => go('help'));
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') go('hidden');
   });

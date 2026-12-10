@@ -99,6 +99,16 @@
         margin: 0;
         font-size: 32px;
       }
+      .overlay ul {
+        margin: 0;
+        padding: 0 16px;
+        list-style: none;
+        font-size: 14px;
+      }
+      .overlay h2 {
+        margin: 0;
+        font-size: 16px;
+      }
       .overlay p {
         margin: 0;
       }
@@ -170,6 +180,13 @@
             <h1>Paused</h1>
             <button id="resume" type="button">Resume</button>
             <button id="pause-help" type="button">Help</button>
+          </div>
+          <div id="help-overlay" class="overlay" hidden>
+            <h1>Help</h1>
+            <ul id="help-rules"></ul>
+            <h2>Controls</h2>
+            <ul id="help-controls"></ul>
+            <button id="help-close" type="button">Close</button>
           </div>
           <div id="overlay" class="overlay" hidden>
             <h1>Game over</h1>
