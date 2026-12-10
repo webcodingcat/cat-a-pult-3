@@ -31,6 +31,142 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Canvas aria-label format
+
+- Type: decision
+- Phase: phase 01
+- What: The canvas aria-label reads "Field: <n> bubbles, lowest row <r>" with r counted from 1 at the top, or "Field: 0 bubbles" when empty.
+- Why: The end-to-end tests read the field state from it without hooks into the game.
+- Cost of change: medium
+
+## 2026-12-10 Derived geometry values live in config
+
+- Type: decision
+- Phase: phase 01
+- What: config also holds WALL_LEFT, WALL_RIGHT, ROW_HEIGHT, CANNON_X, CANNON_Y, SHOT_SPEED and START_ROWS next to the SPEC parameters.
+- Why: Core, render, input and the tests take the geometry from one place.
+- Cost of change: low
+
+## 2026-12-10 Scaffold placeholder tests removed
+
+- Type: decision
+- Phase: phase 01
+- What: src/core/config.test.ts and e2e/smoke.spec.ts are deleted; the DEPLOY-01 test replaces the smoke test.
+- Why: The first only checked a constant and the second is superseded.
+- Cost of change: low
+
+## 2026-12-10 Screenshot spec kept apart from the e2e suite
+
+- Type: decision
+- Phase: phase 01
+- What: The README screenshot spec lives in e2e-screenshot/ with playwright.screenshot.config.ts and runs only with npm run screenshot.
+- Why: npm run test:e2e must never rewrite docs/screenshot.png.
+- Cost of change: low
+
+## 2026-12-10 CTRL-01 tested on desktop browsers only
+
+- Type: decision
+- Phase: phase 01
+- What: The CTRL-01 end-to-end test runs in the three desktop projects; DEPLOY-01 runs in all five.
+- Why: The requirement is about the desktop mouse.
+- Cost of change: low
+
+## 2026-12-10 Phase 01 opens straight into a round
+
+- Type: assumption
+- Phase: phase 01
+- What: The page opens straight into a round with 5 filled rows of random colours, without start screen, score, row timer or status text until phases 02 and 03.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Phase 01 shots stick without popping
+
+- Type: assumption
+- Phase: phase 01
+- What: After a shot lands nothing pops or falls until phase 02; the bubble stays and the next bubble is ready at once.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Phase 01 deals bubbles from all five colours
+
+- Type: assumption
+- Phase: phase 01
+- What: Current and next bubble are dealt from all five colours and the next bubble is not shown until phase 02.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Phase 01 has no round end
+
+- Type: assumption
+- Phase: phase 01
+- What: No round ends in phase 01; the player reloads the page to start over.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Mouse aim is clamped to 10 to 170 degrees
+
+- Type: assumption
+- Phase: phase 01
+- What: Moving the mouse turns the cannon towards the pointer, and pointing below or far to the side holds the aim at the 10 or 170 degree limit.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 A click aims at its spot, then fires
+
+- Type: assumption
+- Phase: phase 01
+- What: A click first aims at the clicked spot and then fires, so a click without moving the mouse still shoots where it points.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Clicks during a flight are ignored
+
+- Type: assumption
+- Phase: phase 01
+- What: A click while a bubble is still flying does nothing.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Placeholder look until phase 04
+
+- Type: assumption
+- Phase: phase 01
+- What: Bubbles are flat circles in the five palette colours on the dark background with a simple cannon whose barrel shows the aim and carries the current bubble; no aiming line, glow, cat or death line until phase 04.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Field drawn in its own proportions, centred
+
+- Type: assumption
+- Phase: phase 01
+- What: The field is drawn in its own proportions of 10.5 by 16 bubbles, as large as fits the window and centred, until phase 03 settles the layout.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 README describes only what exists
+
+- Type: assumption
+- Phase: phase 01
+- What: The README describes the neon bubble shooter, the public link, mouse aim and click to fire, bounce and stick, shows the screenshot and points to docs/DEVELOPMENT.md.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Screenshot with seed 1 in phone portrait
+
+- Type: assumption
+- Phase: phase 01
+- What: The README screenshot uses seed 1 in a phone-sized portrait view before the first shot.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
+## 2026-12-10 Deploy runs on push to main and by hand
+
+- Type: assumption
+- Phase: phase 01
+- What: The deploy workflow runs on every push to main and can also be started by hand from the Actions tab.
+- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
+- Cost of change: low
+
 ## 2026-12-10 Repository created public from the start
 
 - Type: decision
