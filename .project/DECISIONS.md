@@ -29,6 +29,30 @@ Keep entries short and their titles telling: phases find the entries
 they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
+## 2026-12-10 README screenshot shown 300 pixels wide, linked to full size
+
+- Type: assumption
+- Phase: phase F1
+- What: README.md embeds the screenshot as an image 300 pixels wide (height by proportion) inside a link to docs/screenshot.png, with the same alternative text and at the same place.
+- Why: The user confirmed 300 pixels; the full-width image filled several screen heights on GitHub.
+- Cost of change: low
+
+## 2026-12-10 Screenshot file and its refresh stay unchanged
+
+- Type: assumption
+- Phase: phase F1
+- What: docs/screenshot.png and `npm run screenshot` stay as they are; only the README markup sets the display size, so a refreshed screenshot keeps it.
+- Why: The finding allows the file to stay, and fixing the size in the markup survives every refresh.
+- Cost of change: low
+
+## 2026-12-10 Screenshot display size checked by hand under DOC-03
+
+- Type: assumption
+- Phase: phase F1
+- What: The display size gets no automated test; it is a manual check of DOC-03, while the existing DOC-04 test keeps checking that the image and its link resolve.
+- Why: How GitHub renders the image can only be seen there, and DOC-03 is already a manual requirement.
+- Cost of change: low
+
 ## 2026-12-10 Cat is a flat face under the cup
 
 - Type: decision
