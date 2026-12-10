@@ -24,3 +24,18 @@ export function createGameOverOverlay(onPlayAgain: () => void) {
     },
   };
 }
+
+/** An overlay with buttons only (start, pause); focuses its first button. */
+export function createPanel(id: string) {
+  const panel = document.getElementById(id);
+  if (!panel) throw new Error(`missing #${id}`);
+  return {
+    show(): void {
+      panel.hidden = false;
+      panel.querySelector('button')?.focus();
+    },
+    hide(): void {
+      panel.hidden = true;
+    },
+  };
+}
