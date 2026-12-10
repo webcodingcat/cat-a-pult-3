@@ -11,6 +11,7 @@ import { createRenderer } from '../render';
 import { createBestStore } from '../storage';
 import { createHud } from './hud';
 import { fieldLabel } from './label';
+import { fitColumn } from './layout';
 import { createGameOverOverlay } from './overlay';
 
 const MAX_FRAME = 0.25;
@@ -28,7 +29,6 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const store = createBestStore();
   let best = store.load();
   const hud = createHud(best);
-  const hudRow = document.getElementById('hud');
 
   const updateLabel = () => {
     const label = fieldLabel(state);
@@ -37,17 +37,31 @@ export function startGame(canvas: HTMLCanvasElement): void {
     }
   };
 
+  const column = document.getElementById('column');
+  const main = document.getElementById('app');
   const resize = () => {
-    // The renderer derives the height from the field proportions.
-    const ratio = config.FIELD_WIDTH / config.FIELD_HEIGHT;
-    const free = window.innerHeight - (hudRow?.offsetHeight ?? 0);
-    const width = Math.min(480, window.innerWidth, free * ratio);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${width / ratio}px`;
-    renderer.resize(width, width / ratio, window.devicePixelRatio || 1);
+    if (!column || !main) return;
+    const pad = getComputedStyle(main);
+    const availWidth =
+      main.clientWidth -
+      Number.parseFloat(pad.paddingLeft) -
+      Number.parseFloat(pad.paddingRight);
+    const availHeight =
+      main.clientHeight -
+      Number.parseFloat(pad.paddingTop) -
+      Number.parseFloat(pad.paddingBottom);
+    const fit = fitColumn(availWidth, availHeight);
+    column.style.width = `${fit.width}px`;
+    column.style.height = `${fit.height}px`;
+    // The canvas is as wide as the column in field proportions; the HUD
+    // row above takes the rest.
+    const height = (fit.width * config.FIELD_HEIGHT) / config.FIELD_WIDTH;
+    canvas.style.width = `${fit.width}px`;
+    canvas.style.height = `${height}px`;
+    renderer.resize(fit.width, height, window.devicePixelRatio || 1);
   };
   resize();
-  window.addEventListener('resize', resize);
+  if (main) new ResizeObserver(resize).observe(main);
 
   const restart = () => {
     if (state.phase !== 'over') return;
