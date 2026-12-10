@@ -118,11 +118,12 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const emit = (command: Command) => {
     if (command.type === 'pause') return go('pause');
     if (command.type === 'restart') return go('restart');
-    if (screen.view !== 'round') return;
+    // A key release must be seen in any view, or the aim keeps turning.
     if (command.type === 'turn') {
       turn = command.dir;
       return;
     }
+    if (screen.view !== 'round') return;
     if (command.type !== 'aim' && command.type !== 'fire') return;
     const result = applyIntent(state, command);
     state = result.state;
