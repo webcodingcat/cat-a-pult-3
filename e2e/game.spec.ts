@@ -38,10 +38,6 @@ async function expectNewRound(page: Page): Promise<void> {
 }
 
 test.describe('game', () => {
-  test.beforeEach(async ({ page }) => {
-    await openGame(page, 1);
-  });
-
   test('CTRL_01', async ({ page, isMobile }) => {
     await openRound(page, 1);
     test.skip(isMobile, 'mouse control is tested on the desktop projects');
@@ -134,6 +130,7 @@ test.describe('game', () => {
   });
 
   test('UI_04', async ({ page }) => {
+    await openGame(page, 1);
     await expect(page.getByTestId('status')).toHaveText('Ready', {
       timeout: 5_000,
     });
