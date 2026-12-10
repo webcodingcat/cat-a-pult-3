@@ -22,7 +22,6 @@ STATUS: MANUAL_CHECK
 - CTRL-07 (03): On a real phone the page neither scrolls, zooms nor reloads while the player drags to aim
 - UI-05 (03): The game is playable and smooth on a real iPhone and Android phone and pauses when the player switches app or tab
 - DOC-02 (03): The help view describes every control the game accepts and every rule that is built
-- LOOK-02 (04): The bubbles look loud and neon-like
 - LOOK-03 (04): The cannon is recognisably a cat catapult that turns with the aim, and an aiming line shows the direction of the shot
 - LOOK-04 (04): Popping and falling bubbles are animated
 
