@@ -1,11 +1,13 @@
 # Cat-a-pult
 
-A neon bubble shooter with a cat catapult. Colourful bubbles hang at the top
-of the field; you shoot new ones up from the cannon at the bottom.
+A neon bubble shooter with a cat catapult. Glowing bubbles hang at the top
+of the field; you aim the cat at the bottom, which turns its head with you and
+shows a dotted line, and shoot new bubbles up from its cup. Pops and falls
+are animated; with reduced motion set in your system they simply fade.
 
 Play it: https://webcodingcat.github.io/cat-a-pult-3/
 
-![The field with the score bar, pause and help buttons, five rows of bubbles, the dashed line and the cannon](docs/screenshot.png)
+![The field with the score bar, pause and help buttons, five rows of bubbles, the dashed line and the cat](docs/screenshot.png)
 
 ## How to play
 

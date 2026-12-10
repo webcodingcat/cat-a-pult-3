@@ -29,6 +29,24 @@ Keep entries short and their titles telling: phases find the entries
 they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
+## 2026-12-10 Death line stays dashed pink with animated bubbles
+
+- Type: decision
+- Phase: phase 04
+- What: Popped and fallen bubbles are animated (LOOK-04) instead of vanishing at once; the death line stays dashed pink.
+- Why: Phase 04 adds the animations the earlier placeholder waited for.
+- Cost of change: low
+- Replaces: 2026-12-10 Popped and fallen bubbles vanish until the animations
+
+## 2026-12-10 Neon look replaces the placeholder look
+
+- Type: decision
+- Phase: phase 04
+- What: Bubbles are glowing neon sprites and the cannon is a cat catapult with a dotted aiming line, as UI-SPEC.md describes.
+- Why: Phase 04 builds LOOK-01 to LOOK-04, which the placeholder stood in for.
+- Cost of change: low
+- Replaces: 2026-12-10 Placeholder look until phase 04
+
 ## 2026-12-10 Static field layer cached offscreen
 
 - Type: decision
@@ -247,14 +265,6 @@ in ARCHITECTURE.md or the plan.
 - Why: SCORE-02 says the best is updated at game over.
 - Cost of change: low
 
-## 2026-12-10 Popped and fallen bubbles vanish until the animations
-
-- Type: decision
-- Phase: phase 02
-- What: Popped and fallen bubbles vanish at once until phase 04 adds their animations; the death line is drawn dashed pink now.
-- Why: The round end has to be visible now, and the animations are LOOK-04.
-- Cost of change: low
-
 ## 2026-12-10 Points for groups and fallen bubbles
 
 - Type: decision
@@ -404,14 +414,6 @@ in ARCHITECTURE.md or the plan.
 - Type: assumption
 - Phase: phase 01
 - What: A click while a bubble is still flying does nothing.
-- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
-- Cost of change: low
-
-## 2026-12-10 Placeholder look until phase 04
-
-- Type: assumption
-- Phase: phase 01
-- What: Bubbles are flat circles in the five palette colours on the dark background with a simple cannon whose barrel shows the aim and carries the current bubble; no aiming line, glow, cat or death line until phase 04.
 - Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
 - Cost of change: low
 
