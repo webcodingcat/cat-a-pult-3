@@ -12,6 +12,8 @@ type ToField = (clientX: number, clientY: number) => { x: number; y: number };
 /** Angle from the cannon to a field point, clamped to the aim limits. */
 function aimAngle(x: number, y: number): number {
   const angle = Math.atan2(config.CANNON_Y - y, x - config.CANNON_X);
+  // Below the cannon the aim holds at the nearer limit.
+  if (angle < 0) return x < config.CANNON_X ? config.AIM_MAX : config.AIM_MIN;
   return Math.min(config.AIM_MAX, Math.max(config.AIM_MIN, angle));
 }
 
