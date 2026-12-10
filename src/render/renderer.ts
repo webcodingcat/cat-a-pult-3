@@ -42,16 +42,18 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
         });
       });
 
-      // Field border: thin, faint, glowing.
+      // Field border: a wide faint stroke under a thin one gives the glow (no blur).
       ctx.save();
-      ctx.strokeStyle = 'rgba(160, 160, 200, 0.5)';
-      ctx.lineWidth = 0.05;
-      ctx.strokeRect(
-        0.025,
-        0.025,
-        config.FIELD_WIDTH - 0.05,
-        config.FIELD_HEIGHT - 0.05,
-      );
+      ctx.strokeStyle = palette.textSecondary;
+      for (const [w, alpha] of [
+        [0.3, 0.08],
+        [0.15, 0.12],
+        [0.05, 0.5],
+      ] as const) {
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = w;
+        ctx.strokeRect(0, 0, config.FIELD_WIDTH, config.FIELD_HEIGHT);
+      }
       ctx.restore();
 
       // Death line: dashed pink at the top of DEATH_ROW.
