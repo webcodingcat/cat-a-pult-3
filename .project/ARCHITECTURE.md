@@ -124,6 +124,7 @@ with its own `playwright.screenshot.config.ts`.
     resize(cssWidth: number, cssHeight: number, dpr: number): void;
     notify(events: GameEvent[]): void;      // starts pop and fall animations
     draw(state: GameState, now: number): void; // now: seconds, for animations
+    reset?(): void;                         // drops running animations; the shell calls it on a new round
   }
   function createRenderer(canvas: HTMLCanvasElement): Renderer;
   const palette: Readonly<{ background: string; bubbles: readonly [string, string, string, string, string]; danger: string }>; // danger: death line, timer warning
