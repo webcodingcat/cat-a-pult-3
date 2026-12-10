@@ -27,10 +27,13 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   const sprites = createSprites();
   const disc = (x: number, y: number, bubble: Bubble) =>
     sprites.draw(ctx, bubble.color, x, y);
-  // Background, bubbles, border and death line change rarely; they are
-  // painted into a layer again only when the rows or the canvas size change.
+  // The bubbles, and the border with the death line, change rarely; they are
+  // painted into layers again only when the rows or the canvas size change.
+  // Only the bubble layer slides when a row is added.
   const layer = new OffscreenCanvas(1, 1);
   const layerCtx = layer.getContext('2d');
+  const frame = new OffscreenCanvas(1, 1);
+  const frameCtx = frame.getContext('2d');
   let layerRows: GameState['rows'] | null = null;
   let layerParity = -1;
 
@@ -38,8 +41,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     g: OffscreenCanvasRenderingContext2D,
     state: GameState,
   ) => {
-    g.fillStyle = palette.background;
-    g.fillRect(0, 0, config.FIELD_WIDTH, config.FIELD_HEIGHT);
+    g.clearRect(0, 0, config.FIELD_WIDTH, config.FIELD_HEIGHT);
     state.rows.forEach((row, r) => {
       row.forEach((cell, c) => {
         if (!cell) return;
@@ -47,7 +49,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
         sprites.draw(g, cell.color, p.x, p.y);
       });
     });
+  };
 
+  const paintFrame = (g: OffscreenCanvasRenderingContext2D) => {
     // Field border: a wide faint stroke under a thin one gives the glow (no blur).
     g.save();
     g.strokeStyle = '#A0A0C8';
@@ -111,6 +115,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
       sprites.rebuild(scale);
       layer.width = canvas.width;
       layer.height = canvas.height;
+      frame.width = canvas.width;
+      frame.height = canvas.height;
       layerRows = null;
     },
     notify(events) {
@@ -152,24 +158,25 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
       ) {
         layerCtx.setTransform(scale, 0, 0, scale, 0, 0);
         paintField(layerCtx, state);
+        if (frameCtx) {
+          frameCtx.setTransform(scale, 0, 0, scale, 0, 0);
+          paintFrame(frameCtx);
+        }
         layerRows = state.rows;
         layerParity = state.parity;
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      if (slide > 0) {
-        // The field sits one row up and slides down into place.
+      ctx.fillStyle = palette.background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // The bubbles sit one row up and slide down into place.
+      ctx.drawImage(layer, 0, -slide * scale);
+      ctx.drawImage(frame, 0, 0);
+      if (fade < 1) {
+        // Reduced motion: the new top row fades in.
+        ctx.globalAlpha = 1 - fade;
         ctx.fillStyle = palette.background;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(layer, 0, -slide * scale);
-      } else {
-        ctx.drawImage(layer, 0, 0);
-        if (fade < 1) {
-          // Reduced motion: the new top row fades in.
-          ctx.globalAlpha = 1 - fade;
-          ctx.fillStyle = palette.background;
-          ctx.fillRect(0, 0, canvas.width, config.ROW_HEIGHT * scale);
-          ctx.globalAlpha = 1;
-        }
+        ctx.fillRect(0, 0, canvas.width, config.ROW_HEIGHT * scale);
+        ctx.globalAlpha = 1;
       }
       ctx.setTransform(scale, 0, 0, scale, 0, -slide * scale);
 
