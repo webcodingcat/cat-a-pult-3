@@ -19,7 +19,6 @@ STATUS: MANUAL_CHECK
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- CTRL-07 (03): On a real phone the page neither scrolls, zooms nor reloads while the player drags to aim
 - UI-05 (03): The game is playable and smooth on a real iPhone and Android phone and pauses when the player switches app or tab
 
 ## Open decisions
