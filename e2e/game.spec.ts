@@ -9,6 +9,7 @@ import {
   hudNumber,
   openGame,
   playToGameOver,
+  press,
 } from './helpers';
 
 const COLOR_NAME = /^(pink|cyan|green|amber|violet)$/;
@@ -124,5 +125,20 @@ test.describe('game', () => {
     await expect(page.getByTestId('best')).toHaveText(String(score), {
       timeout: 5_000,
     });
+  });
+
+  test('UI_04', async ({ page }) => {
+    await expect(page.getByTestId('status')).toHaveText('Ready', {
+      timeout: 5_000,
+    });
+    await press(page, page.getByRole('button', { name: 'Play', exact: true }));
+    await page.clock.runFor(100);
+    await expect(page.getByTestId('status')).toHaveText('Playing', {
+      timeout: 5_000,
+    });
+    await popFirstShot(page);
+    await playToGameOver(page);
+    await press(page, page.getByRole('button', { name: 'Play again' }));
+    await expectNewRound(page);
   });
 });

@@ -1,5 +1,11 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { applyIntent, config, createGame, step } from '../src/core';
+import {
+  applyIntent,
+  config,
+  createGame,
+  type GameState,
+  step,
+} from '../src/core';
 
 const LABEL = /^Field: (\d+) bubbles/;
 
@@ -18,6 +24,25 @@ export async function openGame(page: Page, seed: number): Promise<void> {
   const now = await page.evaluate(() => Date.now());
   await page.clock.pauseAt(now + 1_000);
   await page.clock.runFor(100);
+}
+
+// Activates a button the way the player of the project does: a tap on
+// phones, a click on desktops.
+export async function press(page: Page, button: Locator): Promise<void> {
+  const isTouch = await page.evaluate(() => navigator.maxTouchPoints > 0);
+  if (isTouch) await button.tap({ timeout: 5_000 });
+  else await button.click({ timeout: 5_000 });
+}
+
+// Opens the game on the start view (openGame), presses Play and lets the
+// first frame of the round run.
+export async function openRound(page: Page, seed: number): Promise<void> {
+  await openGame(page, seed);
+  await press(page, page.getByRole('button', { name: 'Play', exact: true }));
+  await page.clock.runFor(100);
+  await expect(page.getByTestId('status')).toHaveText('Playing', {
+    timeout: 5_000,
+  });
 }
 
 // Number of bubbles on the field, read from the canvas label
@@ -57,7 +82,7 @@ export async function fieldToPage(
 
 // Field point 8 units from the cannon in the direction of the angle, moved
 // closer to the cannon where 8 units would leave the field at the side.
-function aimPoint(angle: number): { x: number; y: number } {
+export function aimPoint(angle: number): { x: number; y: number } {
   const halfWidth = config.FIELD_WIDTH / 2 - 0.25;
   const cos = Math.abs(Math.cos(angle));
   const distance = Math.min(8, cos > 0 ? halfWidth / cos : 8);
@@ -65,6 +90,68 @@ function aimPoint(angle: number): { x: number; y: number } {
     x: config.CANNON_X + distance * Math.cos(angle),
     y: config.CANNON_Y - distance * Math.sin(angle),
   };
+}
+
+// The canvas label of a field: "Field: <n> bubbles, lowest row <r>" with r
+// counted from 1 at the top, "Field: 0 bubbles" when empty.
+function labelOf(state: GameState): string {
+  let count = 0;
+  let lowest = -1;
+  state.rows.forEach((row, index) => {
+    for (const cell of row) {
+      if (cell) {
+        count++;
+        lowest = index;
+      }
+    }
+  });
+  if (count === 0) return 'Field: 0 bubbles';
+  return `Field: ${count} bubbles, lowest row ${lowest + 1}`;
+}
+
+// Simulates the core in Node: a new round with this seed, the given shots
+// fired one after another, each flying until it has been resolved. Returns
+// the canvas label the page shows afterwards (as long as no new row came
+// in meanwhile).
+export function expectedLabel(seed: number, angles: number[]): string {
+  let state = createGame(seed);
+  const maxSteps = Math.ceil(10 / config.STEP);
+  for (const angle of angles) {
+    state = applyIntent(state, { type: 'aim', angle }).state;
+    state = applyIntent(state, { type: 'fire' }).state;
+    for (let i = 0; i < maxSteps && state.phase === 'flying'; i++) {
+      state = step(state, config.STEP).state;
+    }
+  }
+  return labelOf(state);
+}
+
+// Simulates the core in Node along a time line: a new round with this
+// seed, stepped like the page from the start of the round, each shot fired
+// at its time in seconds of game time, until `end`. Rows come in on the
+// row timer as on the page. Returns the canvas label at `end`, or null
+// when a shot is due while the one before still flies.
+export function expectedTimedLabel(
+  seed: number,
+  shots: { angle: number; at: number }[],
+  end: number,
+): string | null {
+  let state = createGame(seed);
+  let steps = 0;
+  const runUntil = (time: number): void => {
+    while (steps * config.STEP < time - 1e-9 && state.phase !== 'over') {
+      state = step(state, config.STEP).state;
+      steps++;
+    }
+  };
+  for (const shot of shots) {
+    runUntil(shot.at);
+    if (state.phase !== 'ready') return null;
+    state = applyIntent(state, { type: 'aim', angle: shot.angle }).state;
+    state = applyIntent(state, { type: 'fire' }).state;
+  }
+  runUntil(end);
+  return labelOf(state);
 }
 
 // Whether the first shot of a new round with this seed, fired at the
@@ -112,22 +199,38 @@ export function findPoppingAim(seed: number): number {
 export async function fireAt(page: Page, angle: number): Promise<void> {
   const point = aimPoint(angle);
   const target = await fieldToPage(page, point.x, point.y);
-  const touch = await page.evaluate(() => navigator.maxTouchPoints > 0);
-  if (!touch) {
+  const isTouch = await page.evaluate(() => navigator.maxTouchPoints > 0);
+  if (!isTouch) {
     await page.mouse.move(target.x, target.y);
     await page.mouse.click(target.x, target.y);
     return;
   }
-  const init = {
-    pointerId: 7,
-    pointerType: 'touch',
-    isPrimary: true,
-    clientX: target.x,
-    clientY: target.y,
-  };
-  await canvas(page).dispatchEvent('pointerdown', { ...init, buttons: 1 });
-  await canvas(page).dispatchEvent('pointermove', { ...init, buttons: 1 });
-  await canvas(page).dispatchEvent('pointerup', { ...init, buttons: 0 });
+  await touch(page, 'pointerdown', angle);
+  await touch(page, 'pointermove', angle);
+  await touch(page, 'pointerup', angle);
+}
+
+// Dispatches one touch pointer event on the canvas at the point that aims
+// at the angle (Playwright has no touch drag).
+export async function touch(
+  page: Page,
+  type: 'pointerdown' | 'pointermove' | 'pointerup',
+  angle: number,
+): Promise<void> {
+  const point = aimPoint(angle);
+  const target = await fieldToPage(page, point.x, point.y);
+  await canvas(page).dispatchEvent(
+    type,
+    {
+      pointerId: 7,
+      pointerType: 'touch',
+      isPrimary: true,
+      clientX: target.x,
+      clientY: target.y,
+      buttons: type === 'pointerup' ? 0 : 1,
+    },
+    { timeout: 5_000 },
+  );
 }
 
 // The number shown in a HUD element.
