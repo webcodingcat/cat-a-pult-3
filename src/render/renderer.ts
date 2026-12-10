@@ -44,7 +44,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
 
       // Field border: a wide faint stroke under a thin one gives the glow (no blur).
       ctx.save();
-      ctx.strokeStyle = palette.textSecondary;
+      ctx.strokeStyle = '#A0A0C8';
       for (const [w, alpha] of [
         [0.3, 0.08],
         [0.15, 0.12],
