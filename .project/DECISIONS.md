@@ -29,6 +29,62 @@ Keep entries short and their titles telling: phases find the entries
 they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
+## 2026-12-10 Page opens on a start view
+
+- Type: decision
+- Phase: phase 03
+- What: The page opens on a start view with status Ready and the round begins with Play; Play again still starts a new round at once.
+- Why: The start view lets the player read the controls before the field moves, and a restart should stay immediate.
+- Cost of change: low
+
+## 2026-12-10 Pause and help keys
+
+- Type: decision
+- Phase: phase 03
+- What: P and Escape toggle the pause and close the help view, H opens the help, and help opened during a round pauses it so Close leads to the Pause view.
+- Why: One key for pause on every keyboard plus the common Escape, and a round never runs on unseen behind the help.
+- Cost of change: low
+
+## 2026-12-10 Keys on focused buttons and held keys
+
+- Type: decision
+- Phase: phase 03
+- What: Space and Enter pressed while a button has focus are left to that button (P, Escape and H still act), closing an overlay drops the focus, a held key does not repeat a shot, and of two held arrows the last pressed wins.
+- Why: Buttons stay usable by keyboard and one press means one shot.
+- Cost of change: low
+
+## 2026-12-10 Touch aims on finger down
+
+- Type: decision
+- Phase: phase 03
+- What: A touch aims as soon as the finger goes down, a cancelled touch does not fire, a mouse press after a touch is not ignored, and the long-press menu on the canvas is suppressed.
+- Why: Aiming follows the finger at once and laptops with both touchscreen and mouse keep working.
+- Cost of change: low
+
+## 2026-12-10 Layout sized from the page area
+
+- Type: decision
+- Phase: phase 03
+- What: The 9:16 column is sized in code from the inner size of the page area measured with a ResizeObserver, the canvas takes the column width in field proportions and the score bar the rest; phone gestures are blocked by CSS (touch-action, overscroll-behavior, callout and highlight), not by user-scalable=no.
+- Why: iOS ignores user-scalable=no, and whether window resize fires when the address bar moves is unproven, while a ResizeObserver sees every change.
+- Cost of change: low
+
+## 2026-12-10 Which browsers test which controls
+
+- Type: decision
+- Phase: phase 03
+- What: Keyboard control and the P key are tested in the desktop browsers only, touch control in the phone projects only, and the layout in all five.
+- Why: Each control is tested where players use it.
+- Cost of change: low
+
+## 2026-12-10 README screenshot shows a running round
+
+- Type: decision
+- Phase: phase 03
+- What: The README screenshot is taken after pressing Play.
+- Why: Since the start view comes first, the screenshot would otherwise show no field in play.
+- Cost of change: low
+
 <!-- Entries follow below this line, newest first. -->
 
 ## 2026-12-10 No start screen before phase 03

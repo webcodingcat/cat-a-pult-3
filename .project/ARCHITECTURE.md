@@ -145,7 +145,7 @@ with its own `playwright.screenshot.config.ts`.
   ```ts
   type Command =
     | Intent
-    | { type: 'turn'; dir: -1 | 0 | 1 }   // arrow key held: -1 left, 1 right, 0 released
+    | { type: 'turn'; dir: -1 | 0 | 1 }   // arrow key held: 1 left, -1 right, 0 released
     | { type: 'pause' } | { type: 'restart' } | { type: 'help' };
   function attachInput(
     canvas: HTMLCanvasElement,
