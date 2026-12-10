@@ -1,0 +1,77 @@
+import { applyIntent, config, createGame, type GameState, step } from '../core';
+import { attachInput, type Command } from '../input';
+import { createRenderer } from '../render';
+import { fieldLabel } from './label';
+
+const MAX_FRAME = 0.25;
+
+function seedFromUrl(): number {
+  const raw = new URLSearchParams(location.search).get('seed');
+  if (raw !== null && /^-?\d+$/.test(raw)) return Number(raw);
+  return Date.now();
+}
+
+export function startGame(canvas: HTMLCanvasElement): void {
+  const renderer = createRenderer(canvas);
+  let state: GameState = createGame(seedFromUrl());
+  canvas.setAttribute('role', 'img');
+
+  const updateLabel = () => {
+    const label = fieldLabel(state);
+    if (canvas.getAttribute('aria-label') !== label) {
+      canvas.setAttribute('aria-label', label);
+    }
+  };
+
+  const resize = () => {
+    // The renderer derives the height from the field proportions.
+    const ratio = config.FIELD_WIDTH / config.FIELD_HEIGHT;
+    const width = Math.min(window.innerWidth, window.innerHeight * ratio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${width / ratio}px`;
+    renderer.resize(width, width / ratio, window.devicePixelRatio || 1);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const emit = (command: Command) => {
+    if (command.type !== 'aim' && command.type !== 'fire') return;
+    const result = applyIntent(state, command);
+    state = result.state;
+    renderer.notify(result.events);
+    updateLabel();
+  };
+
+  let last: number | null = null;
+  let acc = 0;
+  let attached = false;
+  const frame = (now: number) => {
+    const dt = last === null ? 0 : Math.min((now - last) / 1000, MAX_FRAME);
+    last = now;
+    acc += dt;
+    while (acc >= config.STEP) {
+      const result = step(state, config.STEP);
+      state = result.state;
+      renderer.notify(result.events);
+      acc -= config.STEP;
+    }
+    updateLabel();
+    renderer.draw(state, now / 1000);
+    if (!attached) {
+      attached = true;
+      attachInput(
+        canvas,
+        (x, y) => {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: ((x - r.left) / r.width) * config.FIELD_WIDTH,
+            y: ((y - r.top) / r.height) * config.FIELD_HEIGHT,
+          };
+        },
+        emit,
+      );
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}

@@ -17,7 +17,9 @@ the personal best in the browser, with a format version.
 
 Source layout: `src/core/`, `src/storage/`, `src/render/`, `src/input/`,
 `src/shell/`, entry `src/main.ts`, page `index.html`. Unit tests sit next
-to the code as `*.test.ts`; end-to-end tests in `e2e/`.
+to the code as `*.test.ts`; checks of the documentation in `test/`;
+end-to-end tests in `e2e/`; the README screenshot spec in `e2e-screenshot/`
+with its own `playwright.screenshot.config.ts`.
 
 ## Coordinates and units
 
