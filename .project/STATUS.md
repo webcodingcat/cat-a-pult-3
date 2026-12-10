@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 01 The game opens in the browser with a field of offset bubble rows and a cannon; the player aims with the mouse, fires with a click, and the bubble bounces off the side walls and sticks where it lands. A deploy workflow publishes it under /cat-a-pult-3/, and the README with a screenshot and the developer guide describe it.
-- Next: 02 The complete rules and the personal best
+- Last done: 02 Shots now pop groups of three or more, loose bubbles fall, and both earn points; a new row arrives on a shrinking timer, and the round ends at the dashed death line with a game-over view, Play again by click, tap or Enter, and a personal best that survives a reload. A score bar shows score, best, row timer and status, and the next bubble sits beside the cannon.
+- Next: 03 Controls and screen on desktop and phone
 
 ## Open manual checks
 

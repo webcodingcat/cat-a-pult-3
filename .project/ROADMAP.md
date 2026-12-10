@@ -9,18 +9,7 @@
 ## Milestone 1: first version
 
 - [x] 01 Shooting on the field (GRID-01, GRID-02, GRID-03, CTRL-01, DEPLOY-01, DEPLOY-02)
-- [ ] 02 The complete rules and the personal best. Requirements: GRID-04,
-      GRID-05, GRID-06, GRID-07, GRID-08, GRID-09, GRID-10, SCORE-01,
-      SCORE-02, SCORE-03, CTRL-06, UI-01.
-      Depends on: 01.
-      Success criteria:
-      1. Groups of three or more pop, cut-off bubbles fall, points go up.
-      2. A visible countdown brings a new row from the top and gets
-         shorter over time.
-      3. The round ends when the bubbles reach the cannon, and a new round
-         starts at once on request.
-      4. The next bubble is shown in advance.
-      5. The personal best is still there after a reload.
+- [x] 02 The complete rules and the personal best (GRID-04, GRID-05, GRID-06, GRID-07, GRID-08, GRID-09, GRID-10, SCORE-01, SCORE-02, SCORE-03, CTRL-06, UI-01)
 - [ ] 03 Controls and screen on desktop and phone. Requirements: CTRL-02,
       CTRL-03, CTRL-04, CTRL-05, CTRL-07, UI-02, UI-03, UI-04, UI-05.
       Depends on: 02.
