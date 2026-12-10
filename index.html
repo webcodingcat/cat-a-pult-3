@@ -23,15 +23,79 @@
         align-items: center;
         justify-content: center;
         height: 100%;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        box-sizing: border-box;
+        color: #f2f2ff;
+        font: 16px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      #column {
+        display: flex;
+        flex-direction: column;
+      }
+      #hud {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .hud-item {
+        display: flex;
+        flex-direction: column;
+      }
+      .hud-label {
+        font-size: 13px;
+        color: #a0a0c8;
+      }
+      #row-timer.danger {
+        color: #ff1f8e;
+      }
+      #stage {
+        position: relative;
       }
       canvas {
         display: block;
         touch-action: none;
       }
+      #next {
+        position: absolute;
+        width: 4.7619%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        pointer-events: none;
+        /* field units: left (CANNON_X + 2 - 0.25) / 10.5, top (15 - 0.25) / 16 */
+        left: 69.0476%;
+        top: 92.1875%;
+      }
     </style>
   </head>
   <body>
-    <main id="app"><canvas id="field"></canvas></main>
+    <main id="app">
+      <div id="column">
+        <div id="hud">
+          <div class="hud-item">
+            <span class="hud-label">Score</span
+            ><span id="score" data-testid="score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Best</span
+            ><span id="best" data-testid="best">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Next row</span
+            ><span id="row-timer" data-testid="row-timer">0</span>
+          </div>
+          <span id="status" data-testid="status" role="status" aria-live="polite"
+            >Playing</span
+          >
+        </div>
+        <div id="stage">
+          <canvas id="field"></canvas>
+          <div id="next" data-testid="next"></div>
+        </div>
+      </div>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

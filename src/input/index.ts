@@ -35,16 +35,30 @@ export function attachInput(
       // touch pointers may not support capture; input does not depend on it
     }
   };
+  // A touch fires on release; the click that follows it is ignored.
+  let touched = false;
+  const onUp = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return;
+    touched = true;
+    aimAt(e);
+    emit({ type: 'fire' });
+  };
   const onClick = (e: MouseEvent) => {
+    if (touched) {
+      touched = false;
+      return;
+    }
     aimAt(e);
     emit({ type: 'fire' });
   };
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointerup', onUp);
   canvas.addEventListener('click', onClick);
   return () => {
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerdown', onDown);
+    canvas.removeEventListener('pointerup', onUp);
     canvas.removeEventListener('click', onClick);
   };
 }

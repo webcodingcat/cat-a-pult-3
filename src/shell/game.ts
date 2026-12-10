@@ -1,6 +1,8 @@
 import { applyIntent, config, createGame, type GameState, step } from '../core';
 import { attachInput, type Command } from '../input';
 import { createRenderer } from '../render';
+import { createBestStore } from '../storage';
+import { createHud } from './hud';
 import { fieldLabel } from './label';
 
 const MAX_FRAME = 0.25;
@@ -15,6 +17,8 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const renderer = createRenderer(canvas);
   let state: GameState = createGame(seedFromUrl());
   canvas.setAttribute('role', 'img');
+  const hud = createHud(createBestStore().load());
+  const hudRow = document.getElementById('hud');
 
   const updateLabel = () => {
     const label = fieldLabel(state);
@@ -26,7 +30,8 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const resize = () => {
     // The renderer derives the height from the field proportions.
     const ratio = config.FIELD_WIDTH / config.FIELD_HEIGHT;
-    const width = Math.min(window.innerWidth, window.innerHeight * ratio);
+    const free = window.innerHeight - (hudRow?.offsetHeight ?? 0);
+    const width = Math.min(480, window.innerWidth, free * ratio);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${width / ratio}px`;
     renderer.resize(width, width / ratio, window.devicePixelRatio || 1);
@@ -56,6 +61,7 @@ export function startGame(canvas: HTMLCanvasElement): void {
       acc -= config.STEP;
     }
     updateLabel();
+    hud.update(state);
     renderer.draw(state, now / 1000);
     if (!attached) {
       attached = true;
