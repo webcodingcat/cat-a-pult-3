@@ -10,7 +10,7 @@ STATUS: DONE
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: F1 The README now shows the screenshot as a narrow picture about 300 pixels wide that opens the full-size image when clicked.
-- Next: milestone 1 reaches `main` and is published as v0.1.0 at https://webcodingcat.github.io/cat-a-pult-3/; the manual check DOC-03 (F1) is still open
+- Next: milestone 1 is on `main` and published as v0.1.0 at https://webcodingcat.github.io/cat-a-pult-3/; nothing is open
 
 ## Open manual checks
 
@@ -19,7 +19,7 @@ STATUS: DONE
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- DOC-03 (F1): the README shows the screenshot about 300 pixels wide, linked to the full image, and reads well for players
+- none
 
 ## Open decisions
 
