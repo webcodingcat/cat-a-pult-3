@@ -233,6 +233,15 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 The cat stays a small face under the cup
+
+- Type: decision
+- Phase: feedback
+- What: The cat catapult stays as built: a small flat cat face with ears, whiskers and paws under the cup; the field is not made taller and the cannon is not moved (answers Q1).
+- Why: The user checked LOOK-03, found the catapult fitting and said: leave the cat as it is.
+- Cost of change: low
+
+
 ## 2026-12-10 No start screen before phase 03
 
 - Type: decision
