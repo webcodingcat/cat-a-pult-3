@@ -1,5 +1,6 @@
 import type { Bubble, GameEvent, GameState } from '../core';
 import { cellCenter, config } from '../core';
+import { drawCat } from './cat';
 import { palette } from './palette';
 import { createSprites } from './sprites';
 
@@ -95,15 +96,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
 
       if (state.shot) disc(state.shot.x, state.shot.y, state.shot.bubble);
 
-      // Cannon: a barrel along the aim and the current bubble at its base.
-      const { CANNON_X: cx, CANNON_Y: cy } = config;
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-state.aim);
-      ctx.fillStyle = '#A0A0C8';
-      ctx.fillRect(0, -0.15, 1.1, 0.3);
-      ctx.restore();
-      if (state.phase === 'ready') disc(cx, cy, state.current);
+      drawCat(ctx, state, (x, y, color) => sprites.draw(ctx, color, x, y));
     },
   };
 }
