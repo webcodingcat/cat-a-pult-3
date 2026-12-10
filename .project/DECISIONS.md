@@ -31,6 +31,15 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Repository created public from the start
+
+- Type: decision
+- Phase: spec
+- What: The repository webcodingcat/cat-a-pult-3 was created public at setup, not private first; GitHub Pages is still switched on only before the first release.
+- Why: The user said: create it public right away.
+- Cost of change: low
+
+
 ## 2026-12-10 Spec approved by the user
 
 - Type: approval

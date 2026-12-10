@@ -59,8 +59,8 @@ manual check without changing a requirement.
 
 ## Repository
 
-- Host: https://github.com/webcodingcat/cat-a-pult-3, public; the user
-  makes it public themselves
+- Host: https://github.com/webcodingcat/cat-a-pult-3, public (created
+  public at setup on the user's request)
 - Tool: `gh` logged in with the scopes repo and workflow
 - Licence: MIT
 - CI: `.github/workflows/ci.yml`, on pushes to `main` and
@@ -75,8 +75,7 @@ manual check without changing a requirement.
 - Tools: `gh` logged in with the scopes repo and workflow
 - Before the tag: CI green on the pushed commit (`gh run list --branch
   main --limit 1`)
-- Before the first release: the user makes the repository public, then
-  Pages is switched to the source GitHub Actions (`gh api -X POST
+- Before the first release: Pages is switched to the source GitHub Actions (`gh api -X POST
   repos/webcodingcat/cat-a-pult-3/pages -f build_type=workflow`); on the
   free plan Pages cannot be enabled for a private repository
 - The push to `main` starts: the workflow `deploy.yml`, which builds the
