@@ -5,14 +5,26 @@ of the field; you shoot new ones up from the cannon at the bottom.
 
 Play it: https://webcodingcat.github.io/cat-a-pult-3/
 
-![The field with the score bar, five rows of bubbles, the death line and the cannon](docs/screenshot.png)
+![The field with the score bar, pause and help buttons, five rows of bubbles, the dashed line and the cannon](docs/screenshot.png)
 
 ## How to play
 
-- Move the mouse to turn the cannon towards the pointer. The aim stops at
-  10 and 170 degrees, so you cannot shoot flat or backwards.
-- Click to fire. The cannon aims at the clicked spot and shoots the bubble it
-  carries. A click while a bubble is still flying does nothing.
+The game opens on a start screen with "Play" and "Help". Press Play to begin.
+
+Controls:
+
+- Mouse: move to aim, click to shoot.
+- Keyboard: Left and Right arrow turn the cannon, Space shoots.
+- Touch: drag to aim, lift your finger to shoot.
+- P or Escape pauses and resumes; H opens help; Enter starts a new round
+  after game over. The buttons beside the status do the same.
+- The game also pauses when the page is hidden: you switch to another tab
+  or app, or minimise the window.
+
+Rules:
+
+- The aim stops at 10 and 170 degrees, so you cannot shoot flat or backwards.
+  A shot while a bubble is still flying does nothing.
 - A shot bounces off the left and right wall.
 - It sticks where it touches the ceiling or another bubble and becomes part
   of the field.

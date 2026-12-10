@@ -9,9 +9,19 @@ import {
 import { attachInput, type Command } from '../input';
 import { createRenderer } from '../render';
 import { createBestStore } from '../storage';
+import { createHelp } from './help';
 import { createHud } from './hud';
 import { fieldLabel } from './label';
-import { createGameOverOverlay } from './overlay';
+import { fitColumn } from './layout';
+import { createGameOverOverlay, createPanel } from './overlay';
+import {
+  initialScreen,
+  nextScreen,
+  type Screen,
+  type ScreenAction,
+  statusOf,
+  type View,
+} from './views';
 
 const MAX_FRAME = 0.25;
 
@@ -28,7 +38,6 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const store = createBestStore();
   let best = store.load();
   const hud = createHud(best);
-  const hudRow = document.getElementById('hud');
 
   const updateLabel = () => {
     const label = fieldLabel(state);
@@ -37,41 +46,89 @@ export function startGame(canvas: HTMLCanvasElement): void {
     }
   };
 
+  const column = document.getElementById('column');
+  const main = document.getElementById('app');
   const resize = () => {
-    // The renderer derives the height from the field proportions.
-    const ratio = config.FIELD_WIDTH / config.FIELD_HEIGHT;
-    const free = window.innerHeight - (hudRow?.offsetHeight ?? 0);
-    const width = Math.min(480, window.innerWidth, free * ratio);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${width / ratio}px`;
-    renderer.resize(width, width / ratio, window.devicePixelRatio || 1);
+    if (!column || !main) return;
+    const pad = getComputedStyle(main);
+    const availWidth =
+      main.clientWidth -
+      Number.parseFloat(pad.paddingLeft) -
+      Number.parseFloat(pad.paddingRight);
+    const availHeight =
+      main.clientHeight -
+      Number.parseFloat(pad.paddingTop) -
+      Number.parseFloat(pad.paddingBottom);
+    const fit = fitColumn(availWidth, availHeight);
+    column.style.width = `${fit.width}px`;
+    column.style.height = `${fit.height}px`;
+    // The canvas is as wide as the column in field proportions; the HUD
+    // row above takes the rest.
+    const height = (fit.width * config.FIELD_HEIGHT) / config.FIELD_WIDTH;
+    canvas.style.width = `${fit.width}px`;
+    canvas.style.height = `${height}px`;
+    renderer.resize(fit.width, height, window.devicePixelRatio || 1);
   };
   resize();
-  window.addEventListener('resize', resize);
+  if (main) new ResizeObserver(resize).observe(main);
 
-  const restart = () => {
-    if (state.phase !== 'over') return;
-    state = createGame(state.rng);
-    overlay.hide();
-    hud.setStatus('Playing');
+  let screen: Screen = initialScreen;
+  let turn: -1 | 0 | 1 = 0;
+  const startPanel = createPanel('start-overlay');
+  const pausePanel = createPanel('pause-overlay');
+  const helpPanel = createHelp(() => go('close'));
+  const overPanel = createGameOverOverlay(() => go('restart'));
+  let shown: View | null = null;
+
+  // Moves to the next screen and shows what belongs to it.
+  const go = (action: ScreenAction) => {
+    screen = nextScreen(screen, action);
+    hud.setStatus(statusOf(screen));
+    if (screen.view === shown) return;
+    const before = shown;
+    shown = screen.view;
+    if (before === 'over' && screen.view === 'round') {
+      state = createGame(state.rng);
+    }
+    startPanel.hide();
+    pausePanel.hide();
+    overPanel.hide();
+    helpPanel.hide();
+    if (screen.view === 'help') helpPanel.show();
+    else if (screen.view === 'start') startPanel.show();
+    else if (screen.view === 'paused') pausePanel.show();
+    else if (screen.view === 'over') {
+      overPanel.show(state.score, best, newBest);
+    } else if (screen.view === 'round') {
+      // Space must fire, not press the button that was focused.
+      (document.activeElement as HTMLElement | null)?.blur();
+    }
   };
-  const overlay = createGameOverOverlay(restart);
+  let newBest = false;
+  go('close'); // shows the start view
 
   const onEvents = (events: GameEvent[]) => {
     renderer.notify(events);
     for (const event of events) {
       if (event.type !== 'gameOver') continue;
-      const isNewBest = event.score > best;
+      newBest = event.score > best;
       store.save(event.score);
       best = Math.max(best, event.score);
       hud.setBest(best);
-      hud.setStatus('Game over');
-      overlay.show(event.score, best, isNewBest);
+      go('gameOver');
     }
   };
 
   const emit = (command: Command) => {
-    if (command.type === 'restart') return restart();
+    if (command.type === 'pause') return go('pause');
+    if (command.type === 'help') return go('help');
+    if (command.type === 'restart') return go('restart');
+    // A key release must be seen in any view, or the aim keeps turning.
+    if (command.type === 'turn') {
+      turn = command.dir;
+      return;
+    }
+    if (screen.view !== 'round') return;
     if (command.type !== 'aim' && command.type !== 'fire') return;
     const result = applyIntent(state, command);
     state = result.state;
@@ -79,14 +136,38 @@ export function startGame(canvas: HTMLCanvasElement): void {
     updateLabel();
   };
 
+  document.getElementById('play')?.addEventListener('click', () => go('play'));
+  document
+    .getElementById('resume')
+    ?.addEventListener('click', () => go('resume'));
+  document
+    .getElementById('pause-button')
+    ?.addEventListener('click', () => go('pause'));
+  for (const id of ['start-help', 'pause-help', 'help-button']) {
+    document.getElementById(id)?.addEventListener('click', () => go('help'));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') go('hidden');
+  });
+  window.addEventListener('pagehide', () => go('hidden'));
+
   let last: number | null = null;
   let acc = 0;
   let attached = false;
   const frame = (now: number) => {
+    if (screen.view !== 'round') {
+      // The clock restarts on resume: no catch-up.
+      last = null;
+      acc = 0;
+    }
     const dt = last === null ? 0 : Math.min((now - last) / 1000, MAX_FRAME);
     last = now;
     acc += dt;
-    while (acc >= config.STEP) {
+    while (acc >= config.STEP && screen.view === 'round') {
+      if (turn !== 0) {
+        const angle = state.aim + turn * config.TURN_RATE * config.STEP;
+        state = applyIntent(state, { type: 'aim', angle }).state;
+      }
       const result = step(state, config.STEP);
       state = result.state;
       onEvents(result.events);
