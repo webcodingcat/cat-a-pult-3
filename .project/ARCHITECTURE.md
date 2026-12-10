@@ -126,7 +126,7 @@ with its own `playwright.screenshot.config.ts`.
     draw(state: GameState, now: number): void; // now: seconds, for animations
   }
   function createRenderer(canvas: HTMLCanvasElement): Renderer;
-  const palette: Readonly<{ background: string; bubbles: readonly [string, string, string, string, string] }>;
+  const palette: Readonly<{ background: string; bubbles: readonly [string, string, string, string, string]; danger: string }>; // danger: death line, timer warning
   function colorDistance(a: string, b: string): number;   // OKLab distance * 100
   function contrastRatio(a: string, b: string): number;   // WCAG 2
   ```

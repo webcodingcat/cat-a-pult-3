@@ -48,7 +48,7 @@ sequence every time.
   `deal.ts` hands out the current and next bubble, and `testing.ts` holds
   state builders for tests.
 - `src/render`: draws the state on the canvas (flat circles, the palette in
-  `palette.ts`) and fits the field to the window.
+  `palette.ts`) at the size the shell works out for the window.
 - `src/input`: turns pointer events into `aim` and `fire` commands in field
   coordinates, and Enter into a restart.
 - `src/storage`: the personal best, kept in `localStorage` (key
