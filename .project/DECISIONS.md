@@ -29,6 +29,22 @@ Keep entries short and their titles telling: phases find the entries
 they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
+## 2026-12-10 Static field layer cached offscreen
+
+- Type: decision
+- Phase: phase 04
+- What: The renderer keeps background, field bubbles, border and death line in an offscreen layer repainted only when rows, parity or size change; moving things are drawn over it each frame.
+- Why: Drawing about 80 glow sprites per frame was too slow and made an end-to-end test time out.
+- Cost of change: low
+
+## 2026-12-10 Next-bubble glow takes its colour from the HUD
+
+- Type: decision
+- Phase: phase 04
+- What: The HUD sets the text colour of the next-bubble element along with its background, so its CSS glow can use that colour.
+- Why: A CSS shadow cannot read the background colour.
+- Cost of change: low
+
 ## 2026-12-10 LOOK-01 test checks the colour formulas against reference values
 
 - Type: decision
