@@ -1,6 +1,7 @@
 import { config } from './config';
 import { resolveLanding } from './resolve';
 import { randomColor } from './rng';
+import { addRow, reachedDeathRow } from './rows';
 import { moveShot, nearestFreeCell, touches } from './shot';
 import type { Bubble, Cell, GameEvent, GameState, Intent } from './types';
 
@@ -67,35 +68,54 @@ export function applyIntent(
   };
 }
 
+function finishStep(
+  state: GameState,
+  events: GameEvent[],
+): { state: GameState; events: GameEvent[] } {
+  let current = state;
+  if (current.rowTimer <= 0) {
+    const added = addRow(current);
+    current = added.state;
+    events.push(...added.events);
+  }
+  if (reachedDeathRow(current)) {
+    current = { ...current, phase: 'over', shot: null };
+    events.push({ type: 'gameOver', score: current.score });
+  }
+  return { state: current, events };
+}
+
 export function step(
   state: GameState,
   dt: number,
 ): { state: GameState; events: GameEvent[] } {
-  if (state.phase !== 'flying' || !state.shot) return { state, events: [] };
+  if (state.phase === 'over') return { state, events: [] };
+  const timed = { ...state, rowTimer: state.rowTimer - dt };
+  if (timed.phase !== 'flying' || !timed.shot) return finishStep(timed, []);
   const events: GameEvent[] = [];
-  const moved = moveShot(state.shot, dt);
+  const moved = moveShot(timed.shot, dt);
   const shot = moved.shot;
   if (moved.bounced) events.push({ type: 'bounce', x: shot.x, y: shot.y });
-  if (!touches(state, shot)) return { state: { ...state, shot }, events };
+  if (!touches(timed, shot)) return { state: { ...timed, shot }, events };
 
-  const { row, col } = nearestFreeCell(state, shot.x, shot.y);
-  const rows = state.rows.map((r) => r.slice());
+  const { row, col } = nearestFreeCell(timed, shot.x, shot.y);
+  const rows = timed.rows.map((r) => r.slice());
   while (rows.length <= row) rows.push(new Array<Cell>(config.COLS).fill(null));
   const target = rows[row];
   if (target) target[col] = shot.bubble;
   events.push({ type: 'landed', row, col });
-  const resolved = resolveLanding({ ...state, rows }, row, col);
+  const resolved = resolveLanding({ ...timed, rows }, row, col);
   events.push(...resolved.events);
-  const d = deal(state.rng);
-  return {
-    state: {
+  const d = deal(timed.rng);
+  return finishStep(
+    {
       ...resolved.state,
       phase: 'ready',
       shot: null,
-      current: state.next,
+      current: timed.next,
       next: d.bubble,
       rng: d.rng,
     },
     events,
-  };
+  );
 }
