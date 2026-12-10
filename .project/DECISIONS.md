@@ -29,6 +29,14 @@ Keep entries short and their titles telling: phases find the entries
 they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
+## 2026-12-10 Cat is a flat face under the cup
+
+- Type: decision
+- Phase: phase 04
+- What: The cat is drawn as a wide, flat head with ears, eyes, whiskers and paws below the cup bubble, without a body.
+- Why: The field ends one bubble below the cannon spot, so a taller cat was clipped and covered by the cup bubble.
+- Cost of change: low
+
 ## 2026-12-10 Death line stays dashed pink with animated bubbles
 
 - Type: decision
@@ -47,12 +55,12 @@ in ARCHITECTURE.md or the plan.
 - Cost of change: low
 - Replaces: 2026-12-10 Placeholder look until phase 04
 
-## 2026-12-10 Static field layer cached offscreen
+## 2026-12-10 Static field cached offscreen, only bubbles slide
 
 - Type: decision
 - Phase: phase 04
-- What: The renderer keeps background, field bubbles, border and death line in an offscreen layer repainted only when rows, parity or size change; moving things are drawn over it each frame.
-- Why: Drawing about 80 glow sprites per frame was too slow and made an end-to-end test time out.
+- What: The renderer caches background, field bubbles, border and death line offscreen and draws them with one image per frame, repainted only when rows, parity or size change; during a row slide only the bubble layer moves, under a fixed frame.
+- Why: Drawing the glowing bubbles every frame was too slow on phones and timed out end-to-end tests, and sliding the whole field made the death line jump.
 - Cost of change: low
 
 ## 2026-12-10 Next-bubble glow takes its colour from the HUD
