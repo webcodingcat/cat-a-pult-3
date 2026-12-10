@@ -19,7 +19,7 @@ STATUS: MANUAL_CHECK
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- UI-05 (03): The game is playable and smooth on a real iPhone and Android phone and pauses when the player switches app or tab
+- none
 
 ## Open decisions
 
