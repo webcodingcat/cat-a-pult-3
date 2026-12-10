@@ -6,9 +6,9 @@ STATUS: READY
 
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
-- Milestone: -
+- Milestone: 1
 - Phase: -
-- Base branch: -
+- Base branch: wcc/milestone-1
 - Last done: -
 - Next: -
 
