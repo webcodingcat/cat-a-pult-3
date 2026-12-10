@@ -34,6 +34,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   const layerCtx = layer.getContext('2d');
   const frame = new OffscreenCanvas(1, 1);
   const frameCtx = frame.getContext('2d');
+  // Background, bubbles and frame in one: drawn alone while nothing slides.
+  const still = new OffscreenCanvas(1, 1);
+  const stillCtx = still.getContext('2d');
   let layerRows: GameState['rows'] | null = null;
   let layerParity = -1;
 
@@ -117,6 +120,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
       layer.height = canvas.height;
       frame.width = canvas.width;
       frame.height = canvas.height;
+      still.width = canvas.width;
+      still.height = canvas.height;
       layerRows = null;
     },
     notify(events) {
@@ -162,15 +167,25 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
           frameCtx.setTransform(scale, 0, 0, scale, 0, 0);
           paintFrame(frameCtx);
         }
+        if (stillCtx) {
+          stillCtx.fillStyle = palette.background;
+          stillCtx.fillRect(0, 0, still.width, still.height);
+          stillCtx.drawImage(layer, 0, 0);
+          stillCtx.drawImage(frame, 0, 0);
+        }
         layerRows = state.rows;
         layerParity = state.parity;
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = palette.background;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      // The bubbles sit one row up and slide down into place.
-      ctx.drawImage(layer, 0, -slide * scale);
-      ctx.drawImage(frame, 0, 0);
+      if (slide === 0 && fade === 1 && stillCtx) {
+        ctx.drawImage(still, 0, 0);
+      } else {
+        ctx.fillStyle = palette.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // The bubbles sit one row up and slide down into place.
+        ctx.drawImage(layer, 0, -slide * scale);
+        ctx.drawImage(frame, 0, 0);
+      }
       if (fade < 1) {
         // Reduced motion: the new top row fades in.
         ctx.globalAlpha = 1 - fade;
