@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - 'wcc/milestone-*'
+      - "wcc/milestone-*"
   pull_request:
 
 permissions:
