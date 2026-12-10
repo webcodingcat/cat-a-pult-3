@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: MANUAL_CHECK
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -7,10 +7,10 @@ STATUS: IN_PROGRESS
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
 - Milestone: 1
-- Phase: 04
+- Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 03 The game now opens on a start view and is playable with keyboard only (arrows, Space, P, H, Enter) or touch only; it pauses on request and by itself when the page is hidden, a help view explains controls and rules, and the field fills a phone screen in portrait and stands centred on a desktop.
-- Next: 04 Neon look and cat catapult
+- Last done: 04 Bubbles now glow in five clearly distinct neon colours, the shot comes from a small glowing cat catapult that turns with the aim and shows a dotted aiming line, and bubbles pop, fall and slide in with animations (a plain fade under reduced motion).
+- Next: all phases of milestone 1 are built
 
 ## Open manual checks
 

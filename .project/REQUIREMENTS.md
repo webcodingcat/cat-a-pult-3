@@ -164,7 +164,7 @@ until a milestone takes it in.
 | UI-05 | 03 | x |
 | SCORE-02 | 02 | x |
 | SCORE-03 | 02 | x |
-| LOOK-01 | 04 | |
-| LOOK-02 | 04 | |
-| LOOK-03 | 04 | |
-| LOOK-04 | 04 | |
+| LOOK-01 | 04 | x |
+| LOOK-02 | 04 | x |
+| LOOK-03 | 04 | x |
+| LOOK-04 | 04 | x |
