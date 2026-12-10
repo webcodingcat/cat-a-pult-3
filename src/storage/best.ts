@@ -23,7 +23,7 @@ function parse(text: string | null): number {
     const { v, best } = value as { v?: unknown; best?: unknown };
     if (v !== 1 || typeof best !== 'number' || !Number.isInteger(best))
       return 0;
-    return best >= 0 ? best : 0;
+    return Math.max(best, 0);
   } catch {
     return 0;
   }
