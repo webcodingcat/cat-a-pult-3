@@ -1,5 +1,11 @@
 import type { Bubble, GameEvent, GameState } from '../core';
 import { cellCenter, config } from '../core';
+import {
+  type AnimationKind,
+  animationLook,
+  rowDone,
+  rowLook,
+} from './animations';
 import { drawCat } from './cat';
 import { palette } from './palette';
 import { createSprites } from './sprites';
@@ -8,6 +14,8 @@ export interface Renderer {
   resize(cssWidth: number, cssHeight: number, dpr: number): void;
   notify(events: GameEvent[]): void;
   draw(state: GameState, now: number): void;
+  /** Drops all running animations (a new round). */
+  reset?(): void;
 }
 
 export function createRenderer(canvas: HTMLCanvasElement): Renderer {
@@ -67,7 +75,33 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     g.restore();
   };
 
+  // Animations start at the next draw, which knows the clock.
+  interface Running {
+    kind: AnimationKind;
+    x: number;
+    y: number;
+    color: number;
+    start: number | null;
+  }
+  let running: Running[] = [];
+  let rowStart: number | null | undefined; // undefined: no row animation
+  // Parity of the field as the events see it: the last drawn state plus rows added since.
+  let parity = 0;
+
+  const media =
+    typeof matchMedia === 'function'
+      ? matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  let reduced = media?.matches ?? false;
+  media?.addEventListener?.('change', (e) => {
+    reduced = e.matches;
+  });
+
   return {
+    reset() {
+      running = [];
+      rowStart = undefined;
+    },
     resize(cssWidth, _cssHeight, dpr) {
       canvas.width = Math.round(cssWidth * dpr);
       canvas.height = Math.round(
@@ -79,8 +113,39 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
       layer.height = canvas.height;
       layerRows = null;
     },
-    notify() {},
-    draw(state) {
+    notify(events) {
+      for (const event of events) {
+        if (event.type === 'rowAdded') {
+          parity = parity === 0 ? 1 : 0;
+          // Every cell moves down one row; the slide in draw() carries them.
+          for (const a of running) a.y += config.ROW_HEIGHT;
+          rowStart = null;
+        } else if (event.type === 'popped' || event.type === 'fell') {
+          const kind = event.type === 'popped' ? 'pop' : 'fall';
+          for (const cell of event.cells) {
+            const p = cellCenter({ parity } as GameState, cell.row, cell.col);
+            running.push({
+              kind,
+              x: p.x,
+              y: p.y,
+              color: cell.bubble.color,
+              start: null,
+            });
+          }
+        }
+      }
+    },
+    draw(state, now) {
+      parity = state.parity;
+      for (const a of running) a.start ??= now;
+      if (rowStart === null) rowStart = now;
+      let slide = 0;
+      let fade = 1;
+      if (rowStart !== undefined) {
+        const age = now - rowStart;
+        if (rowDone(age, reduced)) rowStart = undefined;
+        else ({ slide, fade } = rowLook(age, reduced));
+      }
       if (
         layerCtx &&
         (layerRows !== state.rows || layerParity !== state.parity)
@@ -91,7 +156,30 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
         layerParity = state.parity;
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(layer, 0, 0);
+      if (slide > 0) {
+        // The field sits one row up and slides down into place.
+        ctx.fillStyle = palette.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(layer, 0, -slide * scale);
+      } else {
+        ctx.drawImage(layer, 0, 0);
+        if (fade < 1) {
+          // Reduced motion: the new top row fades in.
+          ctx.globalAlpha = 1 - fade;
+          ctx.fillStyle = palette.background;
+          ctx.fillRect(0, 0, canvas.width, config.ROW_HEIGHT * scale);
+          ctx.globalAlpha = 1;
+        }
+      }
+      ctx.setTransform(scale, 0, 0, scale, 0, -slide * scale);
+
+      running = running.filter((a) => {
+        const age = now - (a.start ?? now);
+        const look = animationLook(a.kind, age, a.y, reduced);
+        if (!look) return false;
+        sprites.draw(ctx, a.color, a.x, a.y + look.dy, look.scale, look.alpha);
+        return true;
+      });
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
       if (state.shot) disc(state.shot.x, state.shot.y, state.shot.bubble);
