@@ -7,7 +7,7 @@ STATUS: IN_PROGRESS
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
 - Milestone: 1
-- Phase: -
+- Phase: 04
 - Base branch: wcc/milestone-1
 - Last done: 03 The game now opens on a start view and is playable with keyboard only (arrows, Space, P, H, Enter) or touch only; it pauses on request and by itself when the page is hidden, a help view explains controls and rules, and the field fills a phone screen in portrait and stands centred on a desktop.
 - Next: 04 Neon look and cat catapult
