@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: -
-- Next: -
+- Last done: 01 The game opens in the browser with a field of offset bubble rows and a cannon; the player aims with the mouse, fires with a click, and the bubble bounces off the side walls and sticks where it lands. A deploy workflow publishes it under /cat-a-pult-3/, and the README with a screenshot and the developer guide describe it.
+- Next: 02 The complete rules and the personal best
 
 ## Open manual checks
 

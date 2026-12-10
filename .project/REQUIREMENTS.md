@@ -137,12 +137,12 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 |-------------|-------|------|
-| GRID-01 | 01 | |
-| GRID-02 | 01 | |
-| GRID-03 | 01 | |
-| CTRL-01 | 01 | |
-| DEPLOY-01 | 01 | |
-| DEPLOY-02 | 01 | |
+| GRID-01 | 01 | x |
+| GRID-02 | 01 | x |
+| GRID-03 | 01 | x |
+| CTRL-01 | 01 | x |
+| DEPLOY-01 | 01 | x |
+| DEPLOY-02 | 01 | x |
 | GRID-04 | 02 | |
 | GRID-05 | 02 | |
 | GRID-06 | 02 | |

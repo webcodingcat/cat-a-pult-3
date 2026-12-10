@@ -8,20 +8,7 @@
 
 ## Milestone 1: first version
 
-- [ ] 01 Shooting on the field: walking skeleton including the test
-      harness against the real browser engines (Chromium, Firefox, WebKit,
-      phone emulation) and the deployment workflow.
-      Requirements: GRID-01, GRID-02, GRID-03, CTRL-01, DEPLOY-01,
-      DEPLOY-02.
-      Success criteria:
-      1. The page shows the field with rows of bubbles shifted by half a
-         bubble and a cannon at the bottom.
-      2. The player aims with the mouse and fires; the bubble bounces off
-         the side walls and stays where it lands.
-      3. The built game runs when opened under `/cat-a-pult-3/`.
-      4. README.md tells players what the game is, with a screenshot;
-         docs/DEVELOPMENT.md tells developers how to run, test and build
-         it.
+- [x] 01 Shooting on the field (GRID-01, GRID-02, GRID-03, CTRL-01, DEPLOY-01, DEPLOY-02)
 - [ ] 02 The complete rules and the personal best. Requirements: GRID-04,
       GRID-05, GRID-06, GRID-07, GRID-08, GRID-09, GRID-10, SCORE-01,
       SCORE-02, SCORE-03, CTRL-06, UI-01.
