@@ -10,3 +10,4 @@ SPEC.md or ARCHITECTURE.md goes to "Open decisions" in STATUS.md. Items worked o
 are deleted.
 
 - [ ] <severity>: <component>: <what goes wrong for whom> (source: <phase> <plan> review)
+- [ ] bug: input: on a laptop with both a touchscreen and a mouse, the first mouse click after a touch drag is ignored, so the cannon does not fire (source: phase 02 02-05 review)
