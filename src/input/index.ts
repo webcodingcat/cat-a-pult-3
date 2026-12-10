@@ -17,7 +17,7 @@ function aimAngle(x: number, y: number): number {
   return Math.min(config.AIM_MAX, Math.max(config.AIM_MIN, angle));
 }
 
-/** Mouse aiming and firing; returns the detach function. */
+/** Mouse aiming and firing, Enter to restart; returns the detach function. */
 export function attachInput(
   canvas: HTMLCanvasElement,
   toField: ToField,
@@ -35,16 +35,37 @@ export function attachInput(
       // touch pointers may not support capture; input does not depend on it
     }
   };
-  const onClick = (e: MouseEvent) => {
+  // A touch fires on release; the click that follows it is ignored.
+  let touched = false;
+  const onUp = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return;
+    touched = true;
     aimAt(e);
     emit({ type: 'fire' });
   };
+  const onClick = (e: MouseEvent) => {
+    if (touched) {
+      touched = false;
+      return;
+    }
+    aimAt(e);
+    emit({ type: 'fire' });
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Enter' || e.repeat) return;
+    e.preventDefault();
+    emit({ type: 'restart' });
+  };
+  globalThis.document?.addEventListener('keydown', onKey);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointerup', onUp);
   canvas.addEventListener('click', onClick);
   return () => {
+    globalThis.document?.removeEventListener('keydown', onKey);
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerdown', onDown);
+    canvas.removeEventListener('pointerup', onUp);
     canvas.removeEventListener('click', onClick);
   };
 }

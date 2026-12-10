@@ -43,6 +43,18 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
         });
       });
 
+      // Death line: dashed pink at the top of DEATH_ROW.
+      ctx.save();
+      ctx.strokeStyle = palette.danger;
+      ctx.lineWidth = 0.06;
+      ctx.setLineDash([0.3, 0.2]);
+      ctx.beginPath();
+      const lineY = config.DEATH_ROW * config.ROW_HEIGHT;
+      ctx.moveTo(0, lineY);
+      ctx.lineTo(config.FIELD_WIDTH, lineY);
+      ctx.stroke();
+      ctx.restore();
+
       if (state.shot) disc(state.shot.x, state.shot.y, state.shot.bubble);
 
       // Cannon: a barrel along the aim and the current bubble at its base.

@@ -1,12 +1,10 @@
 import { config } from './config';
+import { dealBubble, refreshHand } from './deal';
+import { resolveLanding } from './resolve';
 import { randomColor } from './rng';
+import { addRow, reachedDeathRow } from './rows';
 import { moveShot, nearestFreeCell, touches } from './shot';
-import type { Bubble, Cell, GameEvent, GameState, Intent } from './types';
-
-function deal(rng: number): { bubble: Bubble; rng: number } {
-  const r = randomColor(rng);
-  return { bubble: { color: r.color, kind: 'plain' }, rng: r.rng };
-}
+import type { Cell, GameEvent, GameState, Intent } from './types';
 
 export function createGame(seed: number): GameState {
   let rng = seed >>> 0;
@@ -14,28 +12,29 @@ export function createGame(seed: number): GameState {
   for (let r = 0; r < config.START_ROWS; r++) {
     const row: Cell[] = [];
     for (let c = 0; c < config.COLS; c++) {
-      const d = deal(rng);
+      const d = randomColor(rng);
       rng = d.rng;
-      row.push(d.bubble);
+      row.push({ color: d.color, kind: 'plain' });
     }
     rows.push(row);
   }
-  const current = deal(rng);
-  const next = deal(current.rng);
-  return {
+  const base: GameState = {
     rows,
     parity: 0,
     phase: 'ready',
     aim: Math.PI / 2,
-    current: current.bubble,
-    next: next.bubble,
+    current: { color: 0, kind: 'plain' },
+    next: { color: 0, kind: 'plain' },
     shot: null,
     score: 0,
     rowTimer: config.ROW_INTERVAL_START,
     rowInterval: config.ROW_INTERVAL_START,
     rowsAdded: 0,
-    rng: next.rng,
+    rng,
   };
+  const current = dealBubble(base);
+  const next = dealBubble({ ...base, rng: current.rng });
+  return { ...base, current: current.bubble, next: next.bubble, rng: next.rng };
 }
 
 export function applyIntent(
@@ -66,34 +65,55 @@ export function applyIntent(
   };
 }
 
+function finishStep(
+  state: GameState,
+  events: GameEvent[],
+): { state: GameState; events: GameEvent[] } {
+  let current = state;
+  if (current.rowTimer <= 0) {
+    const added = addRow(current);
+    current = added.state;
+    events.push(...added.events);
+  }
+  current = refreshHand(current);
+  if (reachedDeathRow(current)) {
+    current = { ...current, phase: 'over', shot: null };
+    events.push({ type: 'gameOver', score: current.score });
+  }
+  return { state: current, events };
+}
+
 export function step(
   state: GameState,
   dt: number,
 ): { state: GameState; events: GameEvent[] } {
-  if (state.phase !== 'flying' || !state.shot) return { state, events: [] };
+  if (state.phase === 'over') return { state, events: [] };
+  const timed = { ...state, rowTimer: state.rowTimer - dt };
+  if (timed.phase !== 'flying' || !timed.shot) return finishStep(timed, []);
   const events: GameEvent[] = [];
-  const moved = moveShot(state.shot, dt);
+  const moved = moveShot(timed.shot, dt);
   const shot = moved.shot;
   if (moved.bounced) events.push({ type: 'bounce', x: shot.x, y: shot.y });
-  if (!touches(state, shot)) return { state: { ...state, shot }, events };
+  if (!touches(timed, shot)) return { state: { ...timed, shot }, events };
 
-  const { row, col } = nearestFreeCell(state, shot.x, shot.y);
-  const rows = state.rows.map((r) => r.slice());
+  const { row, col } = nearestFreeCell(timed, shot.x, shot.y);
+  const rows = timed.rows.map((r) => r.slice());
   while (rows.length <= row) rows.push(new Array<Cell>(config.COLS).fill(null));
   const target = rows[row];
   if (target) target[col] = shot.bubble;
   events.push({ type: 'landed', row, col });
-  const d = deal(state.rng);
-  return {
-    state: {
-      ...state,
-      rows,
+  const resolved = resolveLanding({ ...timed, rows }, row, col);
+  events.push(...resolved.events);
+  const d = dealBubble(resolved.state);
+  return finishStep(
+    {
+      ...resolved.state,
       phase: 'ready',
       shot: null,
-      current: state.next,
+      current: timed.next,
       next: d.bubble,
       rng: d.rng,
     },
     events,
-  };
+  );
 }

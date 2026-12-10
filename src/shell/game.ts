@@ -1,7 +1,17 @@
-import { applyIntent, config, createGame, type GameState, step } from '../core';
+import {
+  applyIntent,
+  config,
+  createGame,
+  type GameEvent,
+  type GameState,
+  step,
+} from '../core';
 import { attachInput, type Command } from '../input';
 import { createRenderer } from '../render';
+import { createBestStore } from '../storage';
+import { createHud } from './hud';
 import { fieldLabel } from './label';
+import { createGameOverOverlay } from './overlay';
 
 const MAX_FRAME = 0.25;
 
@@ -15,6 +25,10 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const renderer = createRenderer(canvas);
   let state: GameState = createGame(seedFromUrl());
   canvas.setAttribute('role', 'img');
+  const store = createBestStore();
+  let best = store.load();
+  const hud = createHud(best);
+  const hudRow = document.getElementById('hud');
 
   const updateLabel = () => {
     const label = fieldLabel(state);
@@ -26,7 +40,8 @@ export function startGame(canvas: HTMLCanvasElement): void {
   const resize = () => {
     // The renderer derives the height from the field proportions.
     const ratio = config.FIELD_WIDTH / config.FIELD_HEIGHT;
-    const width = Math.min(window.innerWidth, window.innerHeight * ratio);
+    const free = window.innerHeight - (hudRow?.offsetHeight ?? 0);
+    const width = Math.min(480, window.innerWidth, free * ratio);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${width / ratio}px`;
     renderer.resize(width, width / ratio, window.devicePixelRatio || 1);
@@ -34,11 +49,33 @@ export function startGame(canvas: HTMLCanvasElement): void {
   resize();
   window.addEventListener('resize', resize);
 
+  const restart = () => {
+    if (state.phase !== 'over') return;
+    state = createGame(state.rng);
+    overlay.hide();
+    hud.setStatus('Playing');
+  };
+  const overlay = createGameOverOverlay(restart);
+
+  const onEvents = (events: GameEvent[]) => {
+    renderer.notify(events);
+    for (const event of events) {
+      if (event.type !== 'gameOver') continue;
+      const isNewBest = event.score > best;
+      store.save(event.score);
+      best = Math.max(best, event.score);
+      hud.setBest(best);
+      hud.setStatus('Game over');
+      overlay.show(event.score, best, isNewBest);
+    }
+  };
+
   const emit = (command: Command) => {
+    if (command.type === 'restart') return restart();
     if (command.type !== 'aim' && command.type !== 'fire') return;
     const result = applyIntent(state, command);
     state = result.state;
-    renderer.notify(result.events);
+    onEvents(result.events);
     updateLabel();
   };
 
@@ -52,10 +89,11 @@ export function startGame(canvas: HTMLCanvasElement): void {
     while (acc >= config.STEP) {
       const result = step(state, config.STEP);
       state = result.state;
-      renderer.notify(result.events);
+      onEvents(result.events);
       acc -= config.STEP;
     }
     updateLabel();
+    hud.update(state);
     renderer.draw(state, now / 1000);
     if (!attached) {
       attached = true;
