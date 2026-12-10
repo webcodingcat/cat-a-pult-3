@@ -109,7 +109,14 @@ export function attachInput(
     held.splice(i, 1);
     emitTurn();
   };
+  // A key released while the window is away never sends keyup.
+  const onBlur = () => {
+    if (held.length === 0) return;
+    held.length = 0;
+    emitTurn();
+  };
   globalThis.document?.addEventListener('keydown', onKey);
+  globalThis.addEventListener?.('blur', onBlur);
   globalThis.document?.addEventListener('keyup', onKeyUp);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerdown', onDown);
@@ -118,6 +125,7 @@ export function attachInput(
   canvas.addEventListener('contextmenu', onContextMenu);
   return () => {
     globalThis.document?.removeEventListener('keydown', onKey);
+    globalThis.removeEventListener?.('blur', onBlur);
     globalThis.document?.removeEventListener('keyup', onKeyUp);
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerdown', onDown);
