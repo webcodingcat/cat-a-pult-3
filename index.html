@@ -81,7 +81,7 @@
         left: 69.0476%;
         top: 92.1875%;
       }
-      #overlay {
+      .overlay {
         position: absolute;
         inset: 0;
         display: flex;
@@ -92,14 +92,14 @@
         background: rgba(11, 11, 26, 0.85);
         text-align: center;
       }
-      #overlay[hidden] {
+      .overlay[hidden] {
         display: none;
       }
-      #overlay h1 {
+      .overlay h1 {
         margin: 0;
         font-size: 32px;
       }
-      #overlay p {
+      .overlay p {
         margin: 0;
       }
       #new-best {
@@ -143,17 +143,35 @@
             ><span id="row-timer" data-testid="row-timer">0</span>
           </div>
           <span id="status" data-testid="status" role="status" aria-live="polite"
-            >Playing</span
+            >Ready</span
           >
-          <button class="icon-button" type="button" aria-label="Pause">
+          <button
+            id="pause-button"
+            class="icon-button"
+            type="button"
+            aria-label="Pause"
+          >
             ||
           </button>
-          <button class="icon-button" type="button" aria-label="Help">?</button>
+          <button id="help-button" class="icon-button" type="button" aria-label="Help">
+            ?
+          </button>
         </div>
         <div id="stage">
           <canvas id="field"></canvas>
           <div id="next" data-testid="next"></div>
-          <div id="overlay" hidden>
+          <div id="start-overlay" class="overlay">
+            <h1>Cat-a-pult</h1>
+            <p>Best <span id="start-best">0</span></p>
+            <button id="play" type="button">Play</button>
+            <button id="start-help" type="button">Help</button>
+          </div>
+          <div id="pause-overlay" class="overlay" hidden>
+            <h1>Paused</h1>
+            <button id="resume" type="button">Resume</button>
+            <button id="pause-help" type="button">Help</button>
+          </div>
+          <div id="overlay" class="overlay" hidden>
             <h1>Game over</h1>
             <p>Score <span id="over-score">0</span></p>
             <p>Best <span id="over-best">0</span></p>

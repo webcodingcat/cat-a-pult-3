@@ -20,8 +20,10 @@ export function createHud(best: number) {
   const timer = get('row-timer');
   const next = get('next');
   const status = get('status');
+  const startBest = get('start-best');
   set(bestEl, String(best));
-  set(status, 'Playing');
+  set(startBest, String(best));
+  set(status, 'Ready');
 
   return {
     setStatus(text: string): void {
@@ -29,6 +31,7 @@ export function createHud(best: number) {
     },
     setBest(value: number): void {
       set(bestEl, String(value));
+      set(startBest, String(value));
     },
     update(state: GameState): void {
       set(score, String(state.score));

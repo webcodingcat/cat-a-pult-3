@@ -12,7 +12,15 @@ import { createBestStore } from '../storage';
 import { createHud } from './hud';
 import { fieldLabel } from './label';
 import { fitColumn } from './layout';
-import { createGameOverOverlay } from './overlay';
+import { createGameOverOverlay, createPanel } from './overlay';
+import {
+  initialScreen,
+  nextScreen,
+  type Screen,
+  type ScreenAction,
+  statusOf,
+  type View,
+} from './views';
 
 const MAX_FRAME = 0.25;
 
@@ -63,29 +71,58 @@ export function startGame(canvas: HTMLCanvasElement): void {
   resize();
   if (main) new ResizeObserver(resize).observe(main);
 
-  const restart = () => {
-    if (state.phase !== 'over') return;
-    state = createGame(state.rng);
-    overlay.hide();
-    hud.setStatus('Playing');
+  let screen: Screen = initialScreen;
+  let turn: -1 | 0 | 1 = 0;
+  const startPanel = createPanel('start-overlay');
+  const pausePanel = createPanel('pause-overlay');
+  const overPanel = createGameOverOverlay(() => go('restart'));
+  let shown: View | null = null;
+
+  // Moves to the next screen and shows what belongs to it.
+  const go = (action: ScreenAction) => {
+    screen = nextScreen(screen, action);
+    hud.setStatus(statusOf(screen));
+    if (screen.view === shown) return;
+    const before = shown;
+    shown = screen.view;
+    if (before === 'over' && screen.view === 'round') {
+      state = createGame(state.rng);
+    }
+    startPanel.hide();
+    pausePanel.hide();
+    overPanel.hide();
+    if (screen.view === 'start') startPanel.show();
+    else if (screen.view === 'paused') pausePanel.show();
+    else if (screen.view === 'over') {
+      overPanel.show(state.score, best, newBest);
+    } else if (screen.view === 'round') {
+      // Space must fire, not press the button that was focused.
+      (document.activeElement as HTMLElement | null)?.blur();
+    }
   };
-  const overlay = createGameOverOverlay(restart);
+  let newBest = false;
+  go('close'); // shows the start view
 
   const onEvents = (events: GameEvent[]) => {
     renderer.notify(events);
     for (const event of events) {
       if (event.type !== 'gameOver') continue;
-      const isNewBest = event.score > best;
+      newBest = event.score > best;
       store.save(event.score);
       best = Math.max(best, event.score);
       hud.setBest(best);
-      hud.setStatus('Game over');
-      overlay.show(event.score, best, isNewBest);
+      go('gameOver');
     }
   };
 
   const emit = (command: Command) => {
-    if (command.type === 'restart') return restart();
+    if (command.type === 'pause') return go('pause');
+    if (command.type === 'restart') return go('restart');
+    if (screen.view !== 'round') return;
+    if (command.type === 'turn') {
+      turn = command.dir;
+      return;
+    }
     if (command.type !== 'aim' && command.type !== 'fire') return;
     const result = applyIntent(state, command);
     state = result.state;
@@ -93,14 +130,35 @@ export function startGame(canvas: HTMLCanvasElement): void {
     updateLabel();
   };
 
+  document.getElementById('play')?.addEventListener('click', () => go('play'));
+  document
+    .getElementById('resume')
+    ?.addEventListener('click', () => go('resume'));
+  document
+    .getElementById('pause-button')
+    ?.addEventListener('click', () => go('pause'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') go('hidden');
+  });
+  window.addEventListener('pagehide', () => go('hidden'));
+
   let last: number | null = null;
   let acc = 0;
   let attached = false;
   const frame = (now: number) => {
+    if (screen.view !== 'round') {
+      // The clock restarts on resume: no catch-up.
+      last = null;
+      acc = 0;
+    }
     const dt = last === null ? 0 : Math.min((now - last) / 1000, MAX_FRAME);
     last = now;
     acc += dt;
-    while (acc >= config.STEP) {
+    while (acc >= config.STEP && screen.view === 'round') {
+      if (turn !== 0) {
+        const angle = state.aim + turn * config.TURN_RATE * config.STEP;
+        state = applyIntent(state, { type: 'aim', angle }).state;
+      }
       const result = step(state, config.STEP);
       state = result.state;
       onEvents(result.events);

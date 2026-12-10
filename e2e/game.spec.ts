@@ -8,6 +8,7 @@ import {
   fireAt,
   hudNumber,
   openGame,
+  openRound,
   playToGameOver,
   press,
 } from './helpers';
@@ -42,6 +43,7 @@ test.describe('game', () => {
   });
 
   test('CTRL_01', async ({ page, isMobile }) => {
+    await openRound(page, 1);
     test.skip(isMobile, 'mouse control is tested on the desktop projects');
     const before = await bubbleCount(page);
     const target = await fieldToPage(
@@ -56,6 +58,7 @@ test.describe('game', () => {
   });
 
   test('DEPLOY_01', async ({ page }) => {
+    await openRound(page, 1);
     await expect(page).toHaveTitle('Cat-a-pult');
     expect(new URL(page.url()).pathname).toBe('/cat-a-pult-3/');
     const sources = await page
@@ -69,6 +72,7 @@ test.describe('game', () => {
   });
 
   test('UI_01', async ({ page }) => {
+    await openRound(page, 1);
     for (const id of ['score', 'best', 'row-timer', 'next']) {
       await expect(page.getByTestId(id)).toBeVisible({ timeout: 5_000 });
     }
@@ -87,6 +91,7 @@ test.describe('game', () => {
   });
 
   test('CTRL_06', async ({ page, isMobile }) => {
+    await openRound(page, 1);
     const playAgain = page.getByRole('button', { name: 'Play again' });
     if (isMobile) {
       await test.step('tap on Play again', async () => {
@@ -109,6 +114,7 @@ test.describe('game', () => {
   });
 
   test('SCORE_02', async ({ page }) => {
+    await openRound(page, 1);
     await popFirstShot(page);
     await playToGameOver(page);
     const score = await hudNumber(page, 'score');
@@ -118,7 +124,7 @@ test.describe('game', () => {
     });
     await page.reload();
     await page.clock.runFor(100);
-    await expect(page.getByTestId('status')).toHaveText('Playing', {
+    await expect(page.getByTestId('status')).toHaveText('Ready', {
       timeout: 5_000,
     });
     await expect(page.getByTestId('score')).toHaveText('0', { timeout: 5_000 });
