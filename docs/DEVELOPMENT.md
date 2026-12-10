@@ -43,16 +43,24 @@ sequence every time.
   advances it by a fixed time step and `applyIntent` takes aim and fire.
   Random numbers come from a seeded generator, so a seed replays a game.
   Grid maths, shot flight, wall bounce and snapping live here and are
-  unit-tested.
+  unit-tested. `resolve.ts` pops groups of three and drops loose bubbles and
+  scores them, `rows.ts` adds the timed rows and detects the death row,
+  `deal.ts` hands out the current and next bubble, and `testing.ts` holds
+  state builders for tests.
 - `src/render`: draws the state on the canvas (flat circles, the palette in
   `palette.ts`) and fits the field to the window.
 - `src/input`: turns pointer events into `aim` and `fire` commands in field
-  coordinates.
+  coordinates, and Enter into a restart.
+- `src/storage`: the personal best, kept in `localStorage` (key
+  `cat-a-pult:best`); it also works when storage is unavailable.
 - `src/shell`: the page glue. It creates the game from the seed, runs the
   animation-frame loop, passes commands to the core, redraws, and keeps the
   canvas `aria-label` current ("Field: n bubbles, lowest row r"), which the
-  end-to-end tests read.
-- `src/main.ts` starts the shell; `e2e/` holds the browser tests.
+  end-to-end tests read. `hud.ts` fills the score bar (score, best, row
+  timer, next bubble, status) and `overlay.ts` runs the game-over overlay
+  with its "Play again" button; both look up their elements in `index.html`.
+- `src/main.ts` starts the shell; `e2e/` holds the browser tests, with
+  shared helpers in `e2e/helpers.ts`.
 
 The parts talk through the shell only: core knows nothing of render or input.
 
