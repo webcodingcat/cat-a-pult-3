@@ -19,7 +19,7 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- DOC-03 (F1): the README shows the screenshot about 300 pixels wide, linked to the full image, and reads well for players
 
 ## Open decisions
 
