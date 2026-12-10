@@ -1,4 +1,5 @@
 import { config } from './config';
+import { resolveLanding } from './resolve';
 import { randomColor } from './rng';
 import { moveShot, nearestFreeCell, touches } from './shot';
 import type { Bubble, Cell, GameEvent, GameState, Intent } from './types';
@@ -83,11 +84,12 @@ export function step(
   const target = rows[row];
   if (target) target[col] = shot.bubble;
   events.push({ type: 'landed', row, col });
+  const resolved = resolveLanding({ ...state, rows }, row, col);
+  events.push(...resolved.events);
   const d = deal(state.rng);
   return {
     state: {
-      ...state,
-      rows,
+      ...resolved.state,
       phase: 'ready',
       shot: null,
       current: state.next,
