@@ -89,6 +89,7 @@ export function startGame(canvas: HTMLCanvasElement): void {
     shown = screen.view;
     if (before === 'over' && screen.view === 'round') {
       state = createGame(state.rng);
+      renderer.reset?.();
     }
     startPanel.hide();
     pausePanel.hide();

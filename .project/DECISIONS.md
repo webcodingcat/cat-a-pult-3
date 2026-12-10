@@ -29,6 +29,152 @@ Keep entries short and their titles telling: phases find the entries
 they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
+## 2026-12-10 Cat is a flat face under the cup
+
+- Type: decision
+- Phase: phase 04
+- What: The cat is drawn as a wide, flat head with ears, eyes, whiskers and paws below the cup bubble, without a body.
+- Why: The field ends one bubble below the cannon spot, so a taller cat was clipped and covered by the cup bubble.
+- Cost of change: low
+
+## 2026-12-10 Death line stays dashed pink with animated bubbles
+
+- Type: decision
+- Phase: phase 04
+- What: Popped and fallen bubbles are animated (LOOK-04) instead of vanishing at once; the death line stays dashed pink.
+- Why: Phase 04 adds the animations the earlier placeholder waited for.
+- Cost of change: low
+- Replaces: 2026-12-10 Popped and fallen bubbles vanish until the animations
+
+## 2026-12-10 Neon look replaces the placeholder look
+
+- Type: decision
+- Phase: phase 04
+- What: Bubbles are glowing neon sprites and the cannon is a cat catapult with a dotted aiming line, as UI-SPEC.md describes.
+- Why: Phase 04 builds LOOK-01 to LOOK-04, which the placeholder stood in for.
+- Cost of change: low
+- Replaces: 2026-12-10 Placeholder look until phase 04
+
+## 2026-12-10 Static field cached offscreen, only bubbles slide
+
+- Type: decision
+- Phase: phase 04
+- What: The renderer caches background, field bubbles, border and death line offscreen and draws them with one image per frame, repainted only when rows, parity or size change; during a row slide only the bubble layer moves, under a fixed frame.
+- Why: Drawing the glowing bubbles every frame was too slow on phones and timed out end-to-end tests, and sliding the whole field made the death line jump.
+- Cost of change: low
+
+## 2026-12-10 Next-bubble glow takes its colour from the HUD
+
+- Type: decision
+- Phase: phase 04
+- What: The HUD sets the text colour of the next-bubble element along with its background, so its CSS glow can use that colour.
+- Why: A CSS shadow cannot read the background colour.
+- Cost of change: low
+
+## 2026-12-10 LOOK-01 test checks the colour formulas against reference values
+
+- Type: decision
+- Phase: phase 04
+- What: The palette test also checks colour distance and contrast against black and white, a colour against itself and the UI-SPEC.md values (27.5 green/amber, 3.6 violet).
+- Why: Without reference values a wrong formula could still pass the threshold check.
+- Cost of change: low
+
+## 2026-12-10 Cat and animation plans run one after another
+
+- Type: decision
+- Phase: phase 04
+- What: Plans 04-03 (cat) and 04-04 (animations) run in sequence and are reviewed separately.
+- Why: Both edit renderer.ts, and together they are about 400 lines.
+- Cost of change: low
+
+## 2026-12-10 No end-to-end tests for the neon look
+
+- Type: decision
+- Phase: phase 04
+- What: Phase 04 adds no end-to-end tests; LOOK-02 to LOOK-04 are checked manually.
+- Why: No end-to-end test reads canvas pixels, and the look is judged by eye.
+- Cost of change: low
+
+## 2026-12-10 Catapult arm and cat head follow the aim
+
+- Type: assumption
+- Phase: phase 04
+- What: The catapult arm points exactly where the player aims; the cat's head turns the same way but at most about 30 degrees.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Cat drawn at the cannon spot in every view
+
+- Type: assumption
+- Phase: phase 04
+- What: The cat sits at the cannon spot below the death line, about one and a half bubbles wide, and is drawn in start, play, pause and game over.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Aiming line only while a bubble is ready
+
+- Type: assumption
+- Phase: phase 04
+- What: The dotted aiming line shows only while a bubble sits in the cup; it is hidden while a shot flies and after game over.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Flying shot looks like field bubbles
+
+- Type: assumption
+- Phase: phase 04
+- What: The flying shot uses the same glowing bubble look as the bubbles on the field.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Next-bubble preview glows through page styling
+
+- Type: assumption
+- Phase: phase 04
+- What: The next-bubble preview stays a page element and gets the same glow through page styling.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Fallen bubbles drop with gravity
+
+- Type: assumption
+- Phase: phase 04
+- What: Fallen bubbles drop straight down from rest with gravity, fade out passing the cat's area and are gone by the field bottom in well under a second.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Animations finish during pause, cleared on a new round
+
+- Type: assumption
+- Phase: phase 04
+- What: Pop and fall animations already running finish even when the game pauses; a new round starts without leftover animations.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 New row slides the field down
+
+- Type: assumption
+- Phase: phase 04
+- What: A new row slides the field down by one row within 0.15 s; with reduced motion the new row only fades in.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Reduced motion fades popped bubbles in place
+
+- Type: assumption
+- Phase: phase 04
+- What: With reduced motion, popped and fallen bubbles fade out in place within 0.2 s instead of scaling or dropping.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
+## 2026-12-10 Faint glowing field border
+
+- Type: assumption
+- Phase: phase 04
+- What: The field gets a thin, faint glowing border in the secondary text colour; the dashed pink death line stays.
+- Why: The requirements and UI-SPEC.md leave this open; the planner chose the simplest reading.
+- Cost of change: low
+
 ## 2026-12-10 Page opens on a start view
 
 - Type: decision
@@ -125,14 +271,6 @@ in ARCHITECTURE.md or the plan.
 - Phase: phase 02
 - What: The best shown during a round is the stored best and is updated only at game over.
 - Why: SCORE-02 says the best is updated at game over.
-- Cost of change: low
-
-## 2026-12-10 Popped and fallen bubbles vanish until the animations
-
-- Type: decision
-- Phase: phase 02
-- What: Popped and fallen bubbles vanish at once until phase 04 adds their animations; the death line is drawn dashed pink now.
-- Why: The round end has to be visible now, and the animations are LOOK-04.
 - Cost of change: low
 
 ## 2026-12-10 Points for groups and fallen bubbles
@@ -284,14 +422,6 @@ in ARCHITECTURE.md or the plan.
 - Type: assumption
 - Phase: phase 01
 - What: A click while a bubble is still flying does nothing.
-- Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
-- Cost of change: low
-
-## 2026-12-10 Placeholder look until phase 04
-
-- Type: assumption
-- Phase: phase 01
-- What: Bubbles are flat circles in the five palette colours on the dark background with a simple cannon whose barrel shows the aim and carries the current bubble; no aiming line, glow, cat or death line until phase 04.
 - Why: The roadmap leaves it open for phase 01 and this is the simplest version that fits the requirements.
 - Cost of change: low
 

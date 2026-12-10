@@ -47,8 +47,22 @@ sequence every time.
   scores them, `rows.ts` adds the timed rows and detects the death row,
   `deal.ts` hands out the current and next bubble, and `testing.ts` holds
   state builders for tests.
-- `src/render`: draws the state on the canvas (flat circles, the palette in
-  `palette.ts`) at the size the shell works out for the window.
+- `src/render`: draws the state on the canvas at the size the shell works
+  out for the window, in a neon look: dark background, glowing bubbles, a
+  cat catapult. `renderer.ts` draws a frame and starts the animations;
+  `palette.ts` holds the colours and the two checks the colours must pass
+  (`colorDistance`, how different two bubble colours look, and
+  `contrastRatio`, WCAG contrast against the background), which
+  `palette.test.ts` runs; `sprites.ts` pre-renders one glowing bubble per
+  colour and rebuilds them when the field size changes; `cat.ts` draws the
+  cat, the cup and the dotted aiming line (the head turns part of the way
+  towards the aim); `animations.ts` holds the timing of pops, falls and
+  new rows. With `prefers-reduced-motion: reduce` set, pops and falls are a
+  plain fade and a new row fades in instead of sliding; the renderer follows
+  changes of the setting while the game runs. To tune the look, change the
+  colours in `palette.ts` (the palette test says if they get too close or
+  too dim), the glow in `sprites.ts` and `cat.ts`, and the durations and
+  gravity at the top of `animations.ts`.
 - `src/input`: turns mouse, touch and keyboard events into commands (aim,
   turn, fire, pause, help, restart) in field coordinates. It also exports
   `controls`, the list of keys and actions the help view shows; add a
