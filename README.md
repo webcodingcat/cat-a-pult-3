@@ -7,7 +7,7 @@ are animated; with reduced motion set in your system they simply fade.
 
 Play it: https://webcodingcat.github.io/cat-a-pult-3/
 
-![The field with the score bar, pause and help buttons, five rows of bubbles, the dashed line and the cat](docs/screenshot.png)
+<a href="docs/screenshot.png"><img src="docs/screenshot.png" width="300" alt="The field with the score bar, pause and help buttons, five rows of bubbles, the dashed line and the cat"></a>
 
 ## How to play
 
