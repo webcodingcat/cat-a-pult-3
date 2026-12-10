@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: MANUAL_CHECK
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -7,9 +7,9 @@ STATUS: IN_PROGRESS
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
 - Milestone: 1
-- Phase: F1 Feedback fixes
+- Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 04 Bubbles now glow in five clearly distinct neon colours, the shot comes from a small glowing cat catapult that turns with the aim and shows a dotted aiming line, and bubbles pop, fall and slide in with animations (a plain fade under reduced motion).
+- Last done: F1 The README now shows the screenshot as a narrow picture about 300 pixels wide that opens the full-size image when clicked.
 - Next: all phases of milestone 1 are built
 
 ## Open manual checks

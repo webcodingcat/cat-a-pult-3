@@ -12,7 +12,7 @@
 - [x] 02 The complete rules and the personal best (GRID-04, GRID-05, GRID-06, GRID-07, GRID-08, GRID-09, GRID-10, SCORE-01, SCORE-02, SCORE-03, CTRL-06, UI-01)
 - [x] 03 Controls and screen on desktop and phone (CTRL-02, CTRL-03, CTRL-04, CTRL-05, CTRL-07, UI-02, UI-03, UI-04, UI-05)
 - [x] 04 Neon look and cat catapult (LOOK-01, LOOK-02, LOOK-03, LOOK-04)
-- [ ] F1 Feedback fixes
+- [x] F1 Feedback fixes
 
 ## Later
 
